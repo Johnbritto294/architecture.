@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Stackly Architecture Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+</head>
+<body>
+<div id="loader"><div class="loader-inner"><div class="loader-logo"><img src="images/stacklylogo.webp" alt="Stackly" width="60" height="60"></div><div class="loader-text">STACKLY</div><div class="loader-bar"><div class="loader-fill"></div></div><div class="loader-sub">Architecture & Interior Design</div></div></div>
+<div id="cursor"></div><div id="cursor-dot"></div>
+<canvas id="bg-canvas"></canvas>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <img src="images/stacklylogo.webp" alt="Stackly" class="nav-logo">
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <div class="nav-mobile-header">
+        <a href="index.html" class="nav-brand">
+          <img src="images/stacklylogo.webp" alt="Stackly" class="nav-mobile-logo">
+        </a>
+        <button class="nav-close" id="navClose" aria-label="Close menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="nav-mobile-buttons">
+        <a href="login.html" class="btn-nav-mobile btn-secondary">Login</a>
+        <a href="signup.html" class="btn-nav-mobile btn-primary-mobile">Get Started</a>
+      </div>
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="features.html" class="nav-link">Features</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link active">Contact</a></li>
+    </ul>
+    <div class="nav-end">
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-actions">
+         <a href="login.html" class="btn-nav">Sign In</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="contact-hero">
+  <div class="contact-hero-bg" style="background-image: url('images/arch-modern-2.webp');"></div>
+  <div class="contact-hero-overlay"></div>
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">Get In Touch</span>
+      <h2 class="section-title">Start Your<br><em>Project</em></h2>
+    </div>
+    <p class="contact-hero-lead reveal-up">Ready to transform your vision into reality? Reach out and let's begin the conversation.</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+<div class="container">
+<div class="contact-layout">
+<div class="contact-info reveal-left">
+<span class="section-tag">Get In Touch</span>
+<h2 class="section-title">Let's Build<br><em>Together</em></h2>
+<p>Ready to transform your vision into reality? Reach out and let's begin the conversation.</p>
+<div class="contact-details">
+<div class="contact-item"><div class="ci-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg></div><div><strong>Address</strong><span>12 Bauhaus Lane, Design District, NY 10001</span></div></div>
+<div class="contact-item"><div class="ci-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.7A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z" stroke="currentColor" stroke-width="1.5"/></svg></div><div><strong>Phone</strong><span>+1 (212) 555-0192</span></div></div>
+<div class="contact-item"><div class="ci-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.5"/><path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="1.5"/></svg></div><div><strong>Email</strong><span>hello@stackly.design</span></div></div>
+</div>
+<div class="social-links">
+<a href="404.html" class="soc-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+<a href="404.html" class="soc-btn" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" stroke="currentColor" stroke-width="1.5"/></svg></a>
+<a href="404.html" class="soc-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" stroke="currentColor" stroke-width="1.5"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.5"/></svg></a>
+<a href="404.html" class="soc-btn" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.23-5.22 1.23-5.22s-.31-.63-.31-1.57c0-1.47.85-2.57 1.91-2.57.9 0 1.34.68 1.34 1.49 0 .91-.58 2.27-.88 3.53-.25 1.05.52 1.91 1.56 1.91 1.87 0 3.12-2.4 3.12-5.24 0-2.16-1.46-3.68-3.55-3.68-2.42 0-3.84 1.81-3.84 3.69 0 .73.28 1.51.63 1.94.07.08.08.15.06.23-.06.26-.2.82-.23.94-.04.15-.13.18-.3.11C6.78 13.09 6 11.27 6 9.84c0-2.85 2.07-5.47 5.97-5.47 3.13 0 5.57 2.23 5.57 5.21 0 3.11-1.96 5.61-4.68 5.61-.91 0-1.77-.47-2.07-1.03l-.56 2.1c-.2.78-.75 1.75-1.12 2.34.84.26 1.73.4 2.65.4 5.52 0 10-4.48 10-10S17.52 2 12 2z" stroke="currentColor" stroke-width="1.2"/></svg></a>
+</div>
+</div>
+<div class="contact-form-wrap reveal-right">
+<form class="contact-form" id="contactForm" onsubmit="window.location.href='404.html';">
+<div class="form-row">
+<div class="form-group"><label>Full Name</label><input type="text" placeholder="John Doe" required onkeydown="if(event.key>='0'&&event.key<='9')event.preventDefault()" oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')"><div class="form-line"></div></div>
+<div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com" required><div class="form-line"></div></div>
+</div>
+<div class="form-group"><label>Service Interested In</label><select><option value="">Select a service</option><option>Residential Architecture</option><option>Commercial Spaces</option><option>Urban Development</option><option>Interior Design</option><option>Landscape Architecture</option><option>Heritage Restoration</option></select><div class="form-line"></div></div>
+<div class="form-group"><label>Project Budget</label><select><option value="">Select budget range</option><option>$50K – $150K</option><option>$150K – $500K</option><option>$500K – $1M</option><option>$1M+</option></select><div class="form-line"></div></div>
+<div class="form-group"><label>Your Message</label><textarea placeholder="Tell us about your project vision..." rows="5" required></textarea><div class="form-line"></div></div>
+<button type="submit" class="btn-primary">Send Message</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<section class="visit-studio">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">Visit Us</span>
+      <h2 class="section-title">Our<br><em>Studio</em></h2>
+    </div>
+    <div class="studio-grid">
+      <div class="studio-card reveal-up" style="--d:0s">
+        <div class="studio-img" style="background-image: url('images/arch-modern-1.webp');"></div>
+        <div class="studio-info">
+          <h3>New York</h3>
+          <p>12 Bauhaus Lane, Design District<br>NY 10001, United States</p>
+          <a href="404.html" class="studio-link">Get Directions <span>→</span></a>
+        </div>
+      </div>
+      <div class="studio-card reveal-up" style="--d:0.15s">
+        <div class="studio-img" style="background-image: url('images/arch-modern-2.webp');"></div>
+        <div class="studio-info">
+          <h3>London</h3>
+          <p>24 Kings Cross Arcade<br>London N1 9AB, United Kingdom</p>
+          <a href="404.html" class="studio-link">Get Directions <span>→</span></a>
+        </div>
+      </div>
+      <div class="studio-card reveal-up" style="--d:0.3s">
+        <div class="studio-img" style="background-image: url('images/arch-modern-3.webp');"></div>
+        <div class="studio-info">
+          <h3>Singapore</h3>
+          <p>88 Duxton Glass Tower<br>Singapore 089532</p>
+          <a href="404.html" class="studio-link">Get Directions <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="consultation">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">How We Work</span>
+      <h2 class="section-title">Your Journey<br><em>With Us</em></h2>
+    </div>
+    <div class="consultation-layout">
+      <div class="consultation-img reveal-left" style="background-image: url('images/about-bg.webp');"></div>
+      <div class="consultation-steps reveal-right">
+        <div class="c-step">
+          <div class="c-step-num">01</div>
+          <div class="c-step-body">
+            <h3>Discovery Call</h3>
+            <p>We listen deeply to understand your goals, lifestyle, and the spirit of the space you envision.</p>
+          </div>
+        </div>
+        <div class="c-step">
+          <div class="c-step-num">02</div>
+          <div class="c-step-body">
+            <h3>Concept Presentation</h3>
+            <p>Within two weeks, we present moodboards, sketches, and initial spatial concepts for your feedback.</p>
+          </div>
+        </div>
+        <div class="c-step">
+          <div class="c-step-num">03</div>
+          <div class="c-step-body">
+            <h3>Design Development</h3>
+            <p>We refine the chosen concept into detailed drawings, 3D renders, and material boards.</p>
+          </div>
+        </div>
+        <div class="c-step">
+          <div class="c-step-num">04</div>
+          <div class="c-step-body">
+            <h3>Project Handoff</h3>
+            <p>Final construction documents, permit support, and a clear roadmap to realization.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-brand footer-brand-logo">
+          <img src="images/stacklylogo.webp" alt="Stackly" class="nav-logo">
+        </a>
+        <p>Designing spaces that endure. Architecture & interior design rooted in craft, culture, and client vision.</p>
+        <div class="footer-socials">
+          <a href="404.html" class="fs" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="404.html" class="fs" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="404.html" class="fs" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" stroke="currentColor" stroke-width="1.5"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="404.html" class="fs" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+        
+      </div>
+      <div class="footer-nav">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="404.html">Residential Architecture</a></li>
+          <li><a href="404.html">Commercial Spaces</a></li>
+          <li><a href="404.html">Urban Development</a></li>
+          <li><a href="404.html">Interior Design</a></li>
+          <li><a href="404.html">3D Visualization</a></li>
+          <li><a href="404.html">Projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h5>Newsletter</h5>
+        <p>Sign up for exclusive offers, early access deals, and Stackly news.</p>
+        <form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="Your email" required id="newsletterEmail"><button type="submit">Subscribe</button></form>
+        <div class="footer-phone"><span class="footer-phone-label">Phone Support</span><span class="footer-phone-hours">24 Hours a Day</span><div class="footer-phone-number">+91 70107 92745</div></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Stackly Design Studio. All rights reserved.</span><div class="footer-legal"><a href="404.html">Privacy Policy</a><a href="404.html">Terms of Use</a></div></div>
+  </div>
+</footer>
+
+
+
+<script src="main.js"></script>
+</body>
+</html>
+
+
+
+

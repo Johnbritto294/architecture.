@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Progress & Logs — Stackly Architecture</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
+<style>
+  body { background: #f5f7fa; }
+  .dashboard { padding: 24px; max-width: 1300px; margin: 0 auto; }
+  .pill-nav { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 999px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; }
+  .pill-nav.active { background: #fff1ec; color: #f26b3a; border: 1px solid #f8d4c4; }
+  .pill-nav:not(.active) { background: #ffffff; color: #0f172a; border: 1px solid #e7ecf2; }
+  
+  /* Progress Board Styling */
+  .prog-container { display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 24px; margin-top: 32px; }
+  .prog-panel { background: #ffffff; border: 1px solid #e8ecf1; border-radius: 16px; padding: 28px; }
+  .prog-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e8ecf1; padding-bottom: 20px; margin-bottom: 24px; }
+  .prog-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 500; color: #111827; }
+  
+  /* Timeline items */
+  .t-item { display: flex; gap: 16px; margin-bottom: 24px; position: relative; }
+  .t-item::after { content: ''; position: absolute; left: 18px; top: 36px; bottom: -28px; width: 2px; background: #e5e7eb; }
+  .t-item:last-child::after { display: none; }
+  .t-dot { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: bold; flex-shrink: 0; z-index: 10; }
+  .t-content { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px 20px; width: 100%; transition: all 0.3s; }
+  .t-content:hover { border-color: #f26b3a; background: #ffffff; }
+  
+  /* Weather info card */
+  .weather-card { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #f8fafc; border-radius: 14px; padding: 18px; margin-bottom: 20px; border: 1px solid #334155; }
+  
+  /* Checklist */
+  .chk-item { display: flex; align-items: center; gap: 12px; font-family: 'Barlow', sans-serif; font-size: 14px; color: #374151; margin-bottom: 12px; }
+  .chk-item input { accent-color: #f26b3a; width: 16px; height: 16px; cursor: pointer; }
+  
+  @media(max-width: 1024px) { .prog-container { grid-template-columns: 1fr; } }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+<div id="loader"><div class="loader-inner"><div class="loader-logo"><img src="images/stacklylogo.webp" alt="Stackly" width="60" height="60"></div><div class="loader-text">STACKLY</div><div class="loader-bar"><div class="loader-fill"></div></div><div class="loader-sub">Site Progress Board</div></div></div>
+
+<nav style="height:68px;background:#ffffff;border-bottom:1px solid #e7ecf2;position:sticky;top:0;z-index:100;"><div style="display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;max-width:1300px;margin:0 auto;padding:0 24px;"><div id="brand" style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;letter-spacing:4px;color:#f26b3a;cursor:pointer;line-height:1.1;" onclick="window.location.href='index.html'">STACKLY<br><span style="font-size:11px;font-weight:600;letter-spacing:2.5px;">ARCHITECTURE</span></div>
+  <div id="navLinks" style="display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:nowrap;overflow:visible;min-width:0;white-space:nowrap;">
+    <a href="javascript:void(0)" onclick="navigateWithParams('dashboard.html')" class="pill-nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>Dashboard</a>
+    <a href="javascript:void(0)" onclick="navigateWithParams('blueprints.html')" class="pill-nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Blueprints</a>
+    <a href="javascript:void(0)" onclick="navigateWithParams('site_progress.html')" class="pill-nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Site Progress</a>
+    <a href="javascript:void(0)" onclick="navigateWithParams('messages.html')" class="pill-nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Messages</a>
+  </div>
+  <div style="position:relative;">
+    <div id="profileTrigger" style="display:flex;align-items:center;gap:12px;cursor:pointer;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid #e7ecf2;background:#fff;">
+      <div style="width:46px;height:46px;border-radius:50%;background:#f5e9df;border:1px solid #f3d6c6;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+        <img src="images/team-headshot-1.webp" alt="Profile" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div id="userEmail" style="font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:#0f172a;display:flex;align-items:center;gap:4px;">
+        john@gmail.com
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div id="profileMenu" style="display:none;position:absolute;top:calc(100% + 10px);right:0;width:260px;background:#ffffff;border:1px solid #e7ecf2;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.08);z-index:200;overflow:hidden;padding:6px 0;">
+      <div style="padding:16px 18px 14px;border-bottom:1px solid #f1f5f9;">
+        <div style="min-width:0;">
+          <div id="profileName" style="font-family:'Barlow',sans-serif;font-size:16px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Dr. Jane Smith</div>
+          <div id="profileEmail" style="font-family:'Barlow',sans-serif;font-size:13px;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">john@gmail.com</div>
+        </div>
+      </div>
+      <div style="padding:6px 8px;">
+        <a href="javascript:void(0)" onclick="navigateWithParams('404.html')" class="pmenu-item" style="display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:6px;color:#f26b3a;text-decoration:none;font-family:'Barlow',sans-serif;font-size:15px;font-weight:500;transition:background 0.15s;background:#fff5f2;" onmouseenter="this.style.background='#ffede7'" onmouseleave="this.style.background='#fff5f2'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#f26b3a;flex-shrink:0;"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          My Profile
+        </a>
+        <a href="javascript:void(0)" onclick="navigateWithParams('404.html')" class="pmenu-item" style="display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:6px;color:#0f172a;text-decoration:none;font-family:'Barlow',sans-serif;font-size:15px;font-weight:500;transition:background 0.15s;" onmouseenter="this.style.background='#f8fafc'" onmouseleave="this.style.background='transparent'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#0f172a;flex-shrink:0;"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+          Grants
+        </a>
+        <div style="height:1px;background:#f1f5f9;margin:6px 2px;"></div>
+        <a href="index.html" class="pmenu-item" style="display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:6px;color:#0f172a;text-decoration:none;font-family:'Barlow',sans-serif;font-size:15px;font-weight:500;transition:background 0.15s;" onmouseenter="this.style.background='#f8fafc'" onmouseleave="this.style.background='transparent'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#0f172a;flex-shrink:0;"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Back To Home
+        </a>
+        <a href="login.html" class="pmenu-item" style="display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:6px;color:#0f172a;text-decoration:none;font-family:'Barlow',sans-serif;font-size:15px;font-weight:500;transition:background 0.15s;" onmouseenter="this.style.background='#f8fafc'" onmouseleave="this.style.background='transparent'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#0f172a;flex-shrink:0;"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </a>
+      </div>
+    </div>
+  </div>
+  </div>
+</nav>
+
+<section class="dashboard">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:12px;flex-wrap:wrap;">
+    <div>
+      <h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(28px,3.5vw,40px);font-weight:300;color:#111827;margin-bottom:6px;">Site Progress & <span style="color:#f26b3a;font-style:italic;">Logs</span></h1>
+      <p style="font-size:14px;color:#6b7280;">Inspect active structures, track framing status, and check engineer audit logs.</p>
+    </div>
+  </div>
+
+  <div class="prog-container">
+    <!-- Left Column: Site Progress Log Timeline -->
+    <div class="prog-panel">
+      <div class="prog-header">
+        <h3 class="prog-title">Construction Timeline</h3>
+      </div>
+      
+      <div style="margin-top:8px;">
+        <div class="t-item">
+          <div class="t-dot" style="background:#fff1ec; color:#f26b3a;">04</div>
+          <div class="t-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-family:'Barlow Condensed', sans-serif; font-size:14px; font-weight:700; color:#111827; letter-spacing:1px; text-transform:uppercase;">Stage 4: Structural framing</span>
+              <span style="background:#def7ec; color:#03543f; font-size:11px; font-weight:600; padding:4px 8px; border-radius:6px; text-transform:uppercase;">In Progress</span>
+            </div>
+            <p style="font-size:13px; color:#4b5563; line-height:1.5; margin-bottom:10px;">Steel framework erection of 14th floor at Mumbai Tower Worli site. Concrete quality checks successfully done for core elevator shafts.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#9ca3af;">
+              <span>Updated 3 hours ago by Elena</span>
+              <a href="javascript:void(0)" onclick="navigateWithParams('404.html')" style="color:#f26b3a; text-decoration:none; font-weight:600;">slump_test_rpt.pdf</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-dot" style="background:#f0f4ff; color:#4f46e5;">03</div>
+          <div class="t-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-family:'Barlow Condensed', sans-serif; font-size:14px; font-weight:700; color:#111827; letter-spacing:1px; text-transform:uppercase;">Stage 3: Substructure concrete</span>
+              <span style="background:#def7ec; color:#03543f; font-size:11px; font-weight:600; padding:4px 8px; border-radius:6px; text-transform:uppercase;">Completed</span>
+            </div>
+            <p style="font-size:13px; color:#4b5563; line-height:1.5; margin-bottom:10px;">Basement reinforced pouring completed. Foundations cured for Bangalore landmark complex. Seismic joints placed according to regulations.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#9ca3af;">
+              <span>Cured on May 12, 2026</span>
+              <span style="color:#10b981; font-weight:600;">✓ Audited by Structural Eng.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-dot" style="background:#f0fdf4; color:#16a34a;">02</div>
+          <div class="t-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-family:'Barlow Condensed', sans-serif; font-size:14px; font-weight:700; color:#111827; letter-spacing:1px; text-transform:uppercase;">Stage 2: Foundation & excavation</span>
+              <span style="background:#def7ec; color:#03543f; font-size:11px; font-weight:600; padding:4px 8px; border-radius:6px; text-transform:uppercase;">Completed</span>
+            </div>
+            <p style="font-size:13px; color:#4b5563; line-height:1.5;">Excavation depth reached 12 meters. Soil load-bearing tests passed successfully. Anchors set for excavation boundaries.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Site Weather & Milestones Checklist -->
+    <div>
+      <!-- Live Weather Card -->
+      <div class="weather-card">
+        <div>
+          <div style="font-family:'Barlow Condensed', sans-serif; font-size:11px; font-weight:700; letter-spacing:1px; color:#94a3b8; text-transform:uppercase;">Live Site Weather</div>
+          <div style="font-family:'Cormorant Garamond', Georgia, serif; font-size:28px; font-weight:500; margin:4px 0;">Worli, Mumbai</div>
+          <div style="font-size:13px; color:#cbd5e1;">Wind: 14 km/h · Humidity: 72%</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:36px;">☀️</div>
+          <div style="font-weight:600; font-size:16px;">32°C</div>
+          <div style="font-size:12px; color:#10b981; font-weight:600; margin-top:2px;">Safe for Casting</div>
+        </div>
+      </div>
+
+      <!-- Checklist Panel -->
+      <div class="prog-panel" style="background:#fafbfc;">
+        <div class="prog-header" style="border-bottom:none; padding-bottom:0; margin-bottom:18px;">
+          <h3 class="prog-title" style="font-size:20px;">Inspections Checklist</h3>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <label class="chk-item">
+            <input type="checkbox" checked onclick="showToast('Soil capacity verified!')">
+            <span>Soil compaction & load tests</span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" checked onclick="showToast('Excavation borders locked!')">
+            <span>Excavation retention walls check</span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" checked onclick="showToast('Rebar placement verified!')">
+            <span>Rebar inspection (Stage 3)</span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" onclick="showToast('Schedule booked for Concrete testing!')">
+            <span>Concrete core compression audit</span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" onclick="showToast('Schedule booked for Steel frame alignment check!')">
+            <span>Steel framework vertical alignment</span>
+          </label>
+        </div>
+        <button class="btn-action btn-primary-m" style="width:100%; padding:14px; font-size:13px; margin-top:20px;" onclick="navigateWithParams('404.html')">Request On-site Audit</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function getParam(name) {
+  const url = new URL(window.location.href);
+  return url.searchParams.get(name);
+}
+function navigateWithParams(page) {
+  window.location.href = page + window.location.search;
+}
+const role = getParam('role');
+const emailParam = getParam('email') || 'john@gmail.com';
+const nameParam = getParam('name') || (emailParam === 'john@gmail.com' ? 'Dr. Jane Smith' : '');
+
+const roleData = {
+  client: { name: nameParam || 'Dr. Jane Smith', email: emailParam || 'john@gmail.com' },
+  architect: { name: nameParam || 'Dr. Jane Smith', email: emailParam || 'john@gmail.com' }
+};
+
+const data = roleData[role] || roleData['client'];
+
+// Update user details
+const emailEl = document.getElementById('userEmail');
+if (emailEl) {
+  emailEl.innerHTML = data.email + ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+}
+const profileNameEl = document.getElementById('profileName');
+if (profileNameEl) {
+  profileNameEl.textContent = data.name;
+}
+const profileEmailEl = document.getElementById('profileEmail');
+if (profileEmailEl) {
+  profileEmailEl.textContent = data.email;
+}
+
+// Profile menu toggle
+const trigger = document.getElementById('profileTrigger');
+const menu = document.getElementById('profileMenu');
+if (trigger && menu) {
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = menu.style.display === 'block';
+    menu.style.display = isOpen ? 'none' : 'block';
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target) && !trigger.contains(e.target)) {
+      menu.style.display = 'none';
+    }
+  });
+}
+
+// Reusable Toast
+function showToast(message) {
+  let container = document.getElementById('toastContainer');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.style.cssText = 'position:fixed; bottom:30px; right:30px; z-index:9999; display:flex; flex-direction:column; gap:10px;';
+    document.body.appendChild(container);
+  }
+  const toast = document.createElement('div');
+  toast.style.cssText = 'background:#111827; color:#ffffff; font-family:"Barlow", sans-serif; font-size:14px; font-weight:500; padding:16px 24px; border-radius:12px; box-shadow:0 15px 40px rgba(0,0,0,0.15); border-left:4px solid #f26b3a; display:flex; align-items:center; gap:10px; opacity:0; transform:translateY(20px); transition:all 0.4s cubic-bezier(0.16, 1, 0.3, 1);';
+  toast.innerHTML = `<span style="color:#f26b3a;">✓</span> <span>${message}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => { toast.style.opacity = '1'; toast.style.transform = 'translateY(0)'; }, 10);
+  setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateY(-20px)'; setTimeout(() => toast.remove(), 400); }, 3500);
+}
+</script>
+<script src="main.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

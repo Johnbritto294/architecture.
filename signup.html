@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — Stackly</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --bg:#0c0c12;--bg2:#10101a;--bg3:#14141e;
+  --gold:#b4965a;--gold-light:#cdb07a;
+  --white:#f0ede8;--white-dim:rgba(240,237,232,0.65);
+  --white-faint:rgba(240,237,232,0.08);
+  --border:rgba(180,150,90,0.18);--border-b:rgba(180,150,90,0.45);
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ff-display:'Cormorant Garamond',Georgia,serif;
+  --ff-body:'Barlow',sans-serif;
+  --ff-cond:'Barlow Condensed',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--white);font-family:var(--ff-body);font-weight:300;min-height:100vh;overflow-x:hidden;cursor:none;background-image:url('images/arch-modern-2.webp');background-size:cover;background-position:center;background-attachment:fixed;}
+.auth-visual{display:none;}
+.auth-form-panel{background:rgba(16,16,26,0.88);backdrop-filter:blur(4px);}
+a{text-decoration:none;color:inherit;}
+#cursor{position:fixed;width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.3s,height 0.3s,background 0.3s;mix-blend-mode:difference;}
+#cursor-dot{position:fixed;width:5px;height:5px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+#bg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.3;}
+
+.auth-wrap{position:relative;z-index:1;min-height:100vh;}
+
+.auth-visual{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:60px;}
+.auth-visual-bg{position:absolute;inset:0;background:url('images/arch-modern-2.webp') center/cover no-repeat;}
+.auth-visual-bg img{display:none;}
+.auth-visual-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(12,12,18,0.9) 0%,rgba(12,12,18,0.65) 100%);}
+.auth-visual-logo{display:flex;align-items:center;gap:10px;font-family:var(--ff-cond);font-size:18px;font-weight:700;letter-spacing:4px;color:var(--white);margin-bottom:auto;position:relative;z-index:1;}
+.auth-role-cards{position:relative;z-index:1;margin-top:auto;display:flex;flex-direction:column;gap:12px;}
+.role-card{background:rgba(12,12,18,0.6);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:4px;padding:20px;transition:border-color 0.3s,transform 0.3s;}
+.role-card:hover{border-color:var(--gold);transform:translateX(4px);}
+.role-card-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.role-card-icon{width:32px;height:32px;background:rgba(180,150,90,0.15);border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:14px;}
+.role-card-title{font-family:var(--ff-cond);font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--white);}
+.role-card p{font-size:12px;color:var(--white-dim);line-height:1.6;}
+
+.auth-form-panel{background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px clamp(32px,5vw,80px);overflow-y:auto;}
+.auth-form-inner{width:100%;max-width:480px;animation:slideIn 0.7s var(--ease-out) both;}
+@keyframes slideIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.auth-head{margin-bottom:32px;}
+.auth-head h2{font-family:var(--ff-display);font-size:clamp(28px,4vw,44px);font-weight:300;color:var(--white);margin-bottom:8px;}
+.auth-head h2 em{font-style:italic;color:var(--gold-light);}
+.auth-head p{font-size:14px;color:var(--white-dim);}
+
+.role-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--bg3);border-radius:4px;padding:3px;margin-bottom:28px;}
+.role-tab{padding:10px;text-align:center;font-family:var(--ff-cond);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--white-dim);border-radius:3px;cursor:none;transition:background 0.3s,color 0.3s;border:none;background:transparent;}
+.role-tab.active{background:var(--gold);color:var(--bg);}
+.role-tab:hover:not(.active){color:var(--white);background:var(--white-faint);}
+
+/* dynamic form sections */
+.role-section{display:none;}
+.role-section.active{display:block;}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{position:relative;display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.form-group label{font-family:var(--ff-cond);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);}
+.form-group input,.form-group select,.form-group textarea{background:transparent;border:none;border-bottom:1px solid var(--border);padding:10px 0;color:var(--white);font-family:var(--ff-body);font-size:14px;outline:none;width:100%;transition:border-color 0.3s;resize:none;appearance:none;-webkit-appearance:none;}
+.form-group select{cursor:none;}
+.form-group option{background:var(--bg3);color:var(--white);}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold);}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(240,237,232,0.25);}
+.form-line{position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width 0.4s var(--ease);pointer-events:none;}
+.form-group input:focus~.form-line,.form-group select:focus~.form-line,.form-group textarea:focus~.form-line{width:100%;}
+
+/* password strength */
+.pw-strength{margin-top:6px;}
+.pw-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
+.pw-fill{height:100%;width:0;border-radius:2px;transition:width 0.4s,background 0.4s;}
+.pw-label{font-size:11px;color:var(--white-dim);margin-top:4px;}
+
+.terms-wrap{display:flex;align-items:flex-start;gap:10px;margin-bottom:24px;font-size:13px;color:var(--white-dim);cursor:none;}
+.terms-wrap input{accent-color:var(--gold);margin-top:2px;cursor:none;}
+.terms-wrap a{color:var(--gold);}
+.auth-nav-buttons{margin-bottom:20px;}
+.btn-ghost{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:transparent;color:var(--white-dim);border:1px solid var(--border);border-radius:4px;font-family:var(--ff-cond);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:border-color .3s,color .3s;text-decoration:none;}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+.btn-submit{width:100%;background:var(--gold);color:var(--bg);font-family:var(--ff-cond);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:16px;border:none;border-radius:4px;cursor:none;position:relative;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;margin-bottom:24px;}
+.btn-submit::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.15);transform:translateX(-101%);transition:transform 0.4s var(--ease);}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(180,150,90,0.35);}
+.btn-submit:hover::before{transform:translateX(0);}
+
+.auth-divider{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.auth-divider span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--white-dim);}
+.social-auth{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border:1px solid var(--border);border-radius:4px;font-family:var(--ff-cond);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--white-dim);cursor:none;transition:border-color 0.3s,color 0.3s,transform 0.3s;}
+.social-btn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+.social-btn svg{width:16px;height:16px;flex-shrink:0;}
+.auth-footer{text-align:center;font-size:13px;color:var(--white-dim);}
+.auth-footer a{color:var(--gold);}
+
+/* success state */
+.success-overlay{display:none;text-align:center;padding:40px 20px;}
+.success-overlay.show{display:block;}
+.success-icon{width:64px;height:64px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:28px;color:var(--gold);animation:popIn 0.5s var(--ease-out);}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+.success-overlay h3{font-family:var(--ff-display);font-size:36px;font-weight:300;color:var(--white);margin-bottom:12px;}
+.success-overlay p{font-size:14px;color:var(--white-dim);margin-bottom:28px;}
+
+@media(max-width:900px){
+  .auth-form-panel{padding:40px clamp(20px,5vw,50px);}
+  .auth-form-inner{max-width:420px;}
+  .auth-head h2{font-size:clamp(24px,4vw,36px);}
+  .auth-head p{font-size:13px;}
+  .social-auth{grid-template-columns:1fr;}
+  .btn-submit{padding:14px;font-size:11px;}
+}
+
+@media(max-width:768px){
+  .auth-wrap{min-height:auto;}
+  .auth-form-panel{padding:30px clamp(16px,4vw,40px);min-height:100vh;display:flex;align-items:center;justify-content:center;}
+  .auth-form-inner{max-width:100%;width:100%;}
+  .auth-head{margin-bottom:24px;}
+  .auth-head h2{font-size:clamp(22px,5vw,32px);margin-bottom:6px;}
+  .auth-head p{font-size:12px;margin-bottom:6px;}
+  .auth-nav-buttons{margin-bottom:16px;}
+  .btn-ghost{font-size:10px;padding:6px 14px;}
+  .form-row{grid-template-columns:1fr;gap:12px;}
+  .form-group{margin-bottom:16px;}
+  .form-group label{font-size:10px;}
+  .form-group input,.form-group select,.form-group textarea{font-size:13px;padding:8px 0;}
+  .role-tabs{margin-bottom:20px;gap:1px;}
+  .role-tab{padding:8px;font-size:10px;}
+  .terms-wrap{font-size:12px;gap:8px;margin-bottom:18px;}
+  .terms-wrap input{margin-top:1px;}
+  .btn-submit{padding:12px;font-size:10px;margin-bottom:18px;}
+  .auth-divider{margin-bottom:16px;gap:12px;}
+  .auth-divider span{font-size:10px;}
+  .social-auth{grid-template-columns:1fr;gap:10px;margin-bottom:20px;}
+  .social-btn{padding:10px;font-size:10px;gap:6px;}
+  .social-btn svg{width:14px;height:14px;}
+  .auth-footer{font-size:12px;}
+  .auth-footer a{display:inline;}
+  .pw-strength{margin-top:4px;}
+  .pw-bar{height:2px;}
+  .pw-label{font-size:10px;}
+  .success-overlay{padding:30px 16px;}
+  .success-icon{width:52px;height:52px;margin:0 auto 16px;font-size:24px;}
+  .success-overlay h3{font-size:24px;margin-bottom:10px;}
+  .success-overlay p{font-size:12px;margin-bottom:20px;}
+  body{cursor:auto;}
+  a,button{cursor:pointer;}
+}
+
+@media(max-width:640px){
+  .form-row{grid-template-columns:1fr;}
+  .auth-form-panel{padding:24px 12px;}
+  .auth-form-inner{max-width:100%;}
+  .auth-head h2{font-size:clamp(20px,6vw,28px);}
+  .btn-ghost{font-size:9px;padding:5px 12px;}
+  .btn-submit{padding:10px;font-size:9px;letter-spacing:2px;}
+  .form-group input,.form-group select,.form-group textarea{font-size:13px;padding:6px 0;}
+  .form-group label{font-size:9px;letter-spacing:1px;}
+  .social-auth{gap:8px;margin-bottom:16px;}
+  .social-btn{padding:8px;font-size:9px;}
+  .auth-footer{font-size:11px;}
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+<canvas id="bg-canvas"></canvas>
+
+<div class="auth-wrap">
+  <!-- Form Panel -->
+  <div class="auth-form-panel">
+    <div class="auth-form-inner" id="formInner">
+      <div class="auth-head">
+        <div class="auth-nav-buttons">
+          <a href="index.html" class="btn-ghost">← Home</a>
+        </div>
+        <h2>Create <em>Account</em></h2>
+        <p>Join Stackly — choose your role to get started</p>
+      </div>
+
+      <div class="role-tabs">
+        <button class="role-tab active" onclick="setRole('client',this)">Client</button>
+        <button class="role-tab" onclick="setRole('architect',this)">Architect</button>
+      </div>
+
+      <form id="signupForm" onsubmit="handleSignup(event)">
+
+        <!-- CLIENT FIELDS -->
+        <div class="role-section active" id="section-client">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="John" required onkeydown="if(event.key>='0'&&event.key<='9')event.preventDefault()" oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')">
+              <div class="form-line"></div>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Doe" required onkeydown="if(event.key>='0'&&event.key<='9')event.preventDefault()" oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')">
+              <div class="form-line"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@example.com" required>
+            <div class="form-line"></div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+1 (212) 555-0192">
+            <div class="form-line"></div>
+          </div>
+          <div class="form-group">
+            <label>Project Type</label>
+            <select>
+              <option value="">Select project type</option>
+              <option>Residential Home</option>
+              <option>Commercial Space</option>
+              <option>Interior Renovation</option>
+              <option>Urban Development</option>
+            </select>
+            <div class="form-line"></div>
+          </div>
+        </div>
+
+        <!-- ARCHITECT FIELDS -->
+        <div class="role-section" id="section-architect">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Elena" onkeydown="if(event.key>='0'&&event.key<='9')event.preventDefault()" oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')">
+              <div class="form-line"></div>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Morais" onkeydown="if(event.key>='0'&&event.key<='9')event.preventDefault()" oninput="this.value=this.value.replace(/[^a-zA-Z\s]/g,'')">
+              <div class="form-line"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Professional Email</label>
+            <input type="email" placeholder="elena@studio.com">
+            <div class="form-line"></div>
+          </div>
+          <div class="form-group">
+            <label>Specialization</label>
+            <select>
+              <option value="">Select specialization</option>
+              <option>Residential Architecture</option>
+              <option>Commercial Architecture</option>
+              <option>Interior Design</option>
+              <option>Urban Planning</option>
+              <option>Sustainable Design</option>
+            </select>
+            <div class="form-line"></div>
+          </div>
+          <div class="form-group">
+            <label>Portfolio URL (optional)</label>
+            <input type="url" placeholder="https://yourportfolio.com">
+            <div class="form-line"></div>
+          </div>
+</div>
+
+        <!-- PASSWORD (shared) -->
+        <div class="form-group">
+          <label>Create Password</label>
+          <input type="password" id="pwInput" placeholder="Minimum 8 characters" oninput="checkPw(this.value)">
+          <div class="form-line"></div>
+          <div class="pw-strength">
+            <div class="pw-bar"><div class="pw-fill" id="pwFill"></div></div>
+            <div class="pw-label" id="pwLabel">Enter a password</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="pwConfirm" placeholder="Repeat your password">
+          <div class="form-line"></div>
+        </div>
+
+        <div class="terms-wrap">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">I agree to Stackly's <a href="404.html">Terms of Service</a> and <a href="404.html">Privacy Policy</a></label>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Create Account</button>
+      </form>
+
+      <div class="auth-divider"><span>or sign up with</span></div>
+      <div class="social-auth">
+        <a href="404.html" class="social-btn">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M21.35 11.1H12.18V13.83H18.69C18.36 17.64 15.19 19.27 12.19 19.27C8.36 19.27 5 16.25 5 12C5 7.9 8.2 4.73 12.2 4.73C15.29 4.73 17.1 6.7 17.1 6.7L19 4.72C19 4.72 16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12C2.03 17.05 6.16 22 12.25 22C17.6 22 21.5 18.33 21.5 12.91C21.5 11.76 21.35 11.1 21.35 11.1Z" fill="currentColor"/></svg>
+          Google
+        </a>
+        <a href="404.html" class="social-btn">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="currentColor"/></svg>
+          Facebook
+        </a>
+      </div>
+      <p class="auth-footer">Already have an account? <a href="login.html">Sign In →</a></p>
+
+      <!-- Success State -->
+      <div class="success-overlay" id="successOverlay">
+        <div class="success-icon">✓</div>
+        <h3>Account <em style="font-style:italic;color:#cdb07a">Created!</em></h3>
+        <p>Welcome to Stackly. Your account has been set up successfully. Please check your email to verify your address.</p>
+        <a href="login.html" style="display:inline-block;background:var(--gold);color:var(--bg);font-family:var(--ff-cond);font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:14px 32px;border-radius:4px;transition:transform 0.3s,box-shadow 0.3s;">Sign In Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Cursor
+const cursor=document.getElementById('cursor'),cursorDot=document.getElementById('cursor-dot');
+let mx=0,my=0,cx=0,cy=0;
+if(cursor){
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursorDot.style.left=mx+'px';cursorDot.style.top=my+'px';});
+  (function a(){cx+=(mx-cx)*0.12;cy+=(my-cy)*0.12;cursor.style.left=cx+'px';cursor.style.top=cy+'px';requestAnimationFrame(a);})();
+}
+
+// Canvas
+const canvas=document.getElementById('bg-canvas');
+if(canvas){
+  const ctx=canvas.getContext('2d');let W,H,pts=[];
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<60;i++)pts.push({x:Math.random()*1920,y:Math.random()*1080,sx:(Math.random()-.5)*.25,sy:(Math.random()-.5)*.25,o:Math.random()*.5+.1});
+  (function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='rgba(180,150,90,0.04)';ctx.lineWidth=1;
+    for(let x=0;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    pts.forEach(p=>{p.x+=p.sx;p.y+=p.sy;if(p.x<0||p.x>W)p.x=Math.random()*W;if(p.y<0||p.y>H)p.y=Math.random()*H;ctx.beginPath();ctx.arc(p.x,p.y,1.2,0,Math.PI*2);ctx.fillStyle=`rgba(180,150,90,${p.o})`;ctx.fill();});
+    requestAnimationFrame(draw);
+  })();
+}
+
+// Role switch
+function setRole(role,el){
+  document.querySelectorAll('.role-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.role-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('section-'+role).classList.add('active');
+}
+
+// PW strength
+function checkPw(val){
+  const fill=document.getElementById('pwFill');
+  const label=document.getElementById('pwLabel');
+  let score=0;
+  if(val.length>=8)score++;
+  if(/[A-Z]/.test(val))score++;
+  if(/[0-9]/.test(val))score++;
+  if(/[^A-Za-z0-9]/.test(val))score++;
+  const w=[0,25,50,75,100];
+  const c=['','#e53935','#fb8c00','#fdd835','#43a047'];
+  const t=['Enter a password','Weak','Fair','Good','Strong'];
+  fill.style.width=w[score]+'%';
+  fill.style.background=c[score];
+  label.textContent=t[score];
+  label.style.color=c[score]||'rgba(240,237,232,0.5)';
+}
+
+// Signup submit
+function handleSignup(e){
+  e.preventDefault();
+  const pw=document.getElementById('pwInput').value;
+  const confirm=document.getElementById('pwConfirm').value;
+  if(pw!==confirm){alert('Passwords do not match!');return;}
+  const btn=document.getElementById('submitBtn');
+  btn.textContent='Creating Account...';
+  btn.disabled=true;
+  setTimeout(()=>{
+    window.location.href='login.html';
+  },1600);
+}
+
+// ===== GSAP TEXT ANIMATIONS =====
+if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+  const textSelectors = [
+    '.auth-head h2', '.auth-head p', '.role-tab', '.role-badge', '.role-info',
+    '.form-group label', '.form-group input', '.form-group textarea', '.form-group select',
+    '.btn-submit', '.auth-divider span', '.social-auth', '.auth-footer',
+    '.success-overlay h3', '.success-overlay p'
+  ];
+  textSelectors.forEach(sel => {
+    document.querySelectorAll(sel).forEach(el => {
+      gsap.set(el, { opacity: 0, y: 24 });
+      gsap.to(el, {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        },
+      });
+    });
+  });
+}
+</script>
+<script src="main.js"></script>
+</body>
+</html>
+
+

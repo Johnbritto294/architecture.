@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firm Correspondence — Stackly Architecture</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
+<style>
+  body { background: #f5f7fa; }
+  .dashboard { padding: 24px; max-width: 1300px; margin: 0 auto; }
+  
+  .chat-container { display: grid; grid-template-columns: 320px 1fr; gap: 24px; margin-top: 32px; background: #ffffff; border: 1px solid #e8ecf1; border-radius: 16px; height: 600px; overflow: hidden; }
+  
+  /* Left Panel: Chats List */
+  .chat-list-panel { border-right: 1px solid #e8ecf1; display: flex; flex-direction: column; height: 100%; }
+  .chat-list-header { padding: 20px; border-bottom: 1px solid #e8ecf1; }
+  .chat-list-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: #111827; }
+  .chat-list-items { overflow-y: auto; flex: 1; }
+  .chat-item { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #f3f4f6; cursor: pointer; transition: all 0.3s; }
+  .chat-item:hover, .chat-item.active { background: #fffbf9; }
+  .chat-item.active { border-left: 4px solid #f26b3a; }
+  .chat-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; background: #f5e9df; }
+  .chat-item-details { flex: 1; min-width: 0; }
+  .chat-item-name { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; color: #111827; letter-spacing: 1px; text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+  .chat-item-msg { font-size: 13px; color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 4px; }
+  .unread-badge { width: 8px; height: 8px; background: #f26b3a; border-radius: 50%; display: inline-block; }
+  
+  /* Right Panel: Chat Thread */
+  .chat-thread-panel { display: flex; flex-direction: column; height: 100%; }
+  .chat-thread-header { padding: 18px 24px; border-bottom: 1px solid #e8ecf1; display: flex; align-items: center; gap: 12px; }
+  .chat-thread-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-weight: 600; color: #111827; }
+  .chat-thread-status { font-size: 12px; color: #10b981; font-weight: 500; }
+  
+  .chat-messages { flex: 1; overflow-y: auto; padding: 24px; background: #fafbfc; display: flex; flex-direction: column; gap: 16px; }
+  .msg-bubble { max-width: 70%; padding: 14px 18px; border-radius: 14px; font-size: 14px; line-height: 1.5; font-family: 'Barlow', sans-serif; }
+  .msg-bubble.received { background: #ffffff; border: 1px solid #e5e7eb; color: #374151; align-self: flex-start; border-top-left-radius: 2px; }
+  .msg-bubble.sent { background: #f26b3a; color: #ffffff; align-self: flex-end; border-top-right-radius: 2px; }
+  .msg-meta { font-size: 10px; opacity: 0.7; margin-top: 4px; display: block; text-align: right; }
+  
+  /* Typing Panel */
+  .chat-typing-panel { padding: 16px 24px; border-top: 1px solid #e8ecf1; display: flex; gap: 12px; align-items: center; background: #ffffff; }
+  .chat-input { flex: 1; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px 16px; font-family: inherit; font-size: 14px; outline: none; transition: border-color 0.3s; }
+  .chat-input:focus { border-color: #f26b3a; }
+  .btn-send { background: #f26b3a; color: #ffffff; border: none; border-radius: 12px; padding: 12px 24px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background 0.3s; }
+  .btn-send:hover { background: #e05a29; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+<div id="loader"><div class="loader-inner"><div class="loader-logo"><img src="images/stacklylogo.webp" alt="Stackly" width="60" height="60"></div><div class="loader-text">STACKLY</div><div class="loader-bar"><div class="loader-fill"></div></div><div class="loader-sub">Messages Portal</div></div></div>
+
+<nav style="height:68px;background:#ffffff;border-bottom:1px solid #e7ecf2;position:sticky;top:0;z-index:100;"><div style="display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;max-width:1300px;margin:0 auto;padding:0 24px;"><div id="brand" style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;letter-spacing:4px;color:#f26b3a;cursor:pointer;line-height:1.1;" onclick="window.location.href='index.html'">STACKLY<br><span style="font-size:11px;font-weight:600;letter-spacing:2.5px;">ARCHITECTURE</span></div>
+  <div id="navLinks" style="display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:nowrap;overflow:visible;min-width:0;white-space:nowrap;">
+    <a href="javascript:void(0)" onclick="navigateWithParams('dashboard.html')" class="pill-nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>Dashboard</a>
+    <a href="javascript:void(0)" onclick="navigateWithParams('blueprints.html')" class="pill-nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Blueprints</a>
+    <a href="javascript:void(0)" onclick="navigateWithParams('site_progress.html')" class="pill-nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Site Progress</a>
+    <a href="javascript:void(0)" onclick="navigateWithParams('messages.html')" class="pill-nav active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Messages</a>
+  </div>
+  <div style="position:relative;">
+    <div id="profileTrigger" style="display:flex;align-items:center;gap:12px;cursor:pointer;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid #e7ecf2;background:#fff;">
+      <div style="width:46px;height:46px;border-radius:50%;background:#f5e9df;border:1px solid #f3d6c6;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+        <img src="images/team-headshot-1.webp" alt="Profile" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div id="userEmail" style="font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:#0f172a;display:flex;align-items:center;gap:4px;">
+        john@gmail.com
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div id="profileMenu" style="display:none;position:absolute;top:calc(100% + 10px);right:0;width:260px;background:#ffffff;border:1px solid #e7ecf2;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.08);z-index:200;overflow:hidden;padding:6px 0;">
+      <div style="padding:16px 18px 14px;border-bottom:1px solid #f1f5f9;">
+        <div style="min-width:0;">
+          <div id="profileName" style="font-family:'Barlow',sans-serif;font-size:16px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Dr. Jane Smith</div>
+          <div id="profileEmail" style="font-family:'Barlow',sans-serif;font-size:13px;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">john@gmail.com</div>
+        </div>
+      </div>
+      <div style="padding:6px 8px;">
+        <a href="javascript:void(0)" onclick="navigateWithParams('404.html')" class="pmenu-item" style="display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:6px;color:#f26b3a;text-decoration:none;font-family:'Barlow',sans-serif;font-size:15px;font-weight:500;transition:background 0.15s;background:#fff5f2;" onmouseenter="this.style.background='#ffede7'" onmouseleave="this.style.background='#fff5f2'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#f26b3a;flex-shrink:0;"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          My Profile
+        </a>
+        <a href="javascript:void(0)" onclick="navigateWithParams('404.html')" class="pmenu-item" style="display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:6px;color:#0f172a;text-decoration:none;font-family:'Barlow',sans-serif;font-size:15px;font-weight:500;transition:background 0.15s;" onmouseenter="this.style.background='#f8fafc'" onmouseleave="this.style.background='transparent'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#0f172a;flex-shrink:0;"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+          Grants
+        </a>
+        <div style="height:1px;background:#f1f5f9;margin:6px 2px;"></div>
+        <a href="index.html" class="pmenu-item" style="display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:6px;color:#0f172a;text-decoration:none;font-family:'Barlow',sans-serif;font-size:15px;font-weight:500;transition:background 0.15s;" onmouseenter="this.style.background='#f8fafc'" onmouseleave="this.style.background='transparent'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#0f172a;flex-shrink:0;"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Back To Home
+        </a>
+        <a href="login.html" class="pmenu-item" style="display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:6px;color:#0f172a;text-decoration:none;font-family:'Barlow',sans-serif;font-size:15px;font-weight:500;transition:background 0.15s;" onmouseenter="this.style.background='#f8fafc'" onmouseleave="this.style.background='transparent'">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#0f172a;flex-shrink:0;"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </a>
+      </div>
+    </div>
+  </div>
+  </div>
+</nav>
+
+<section class="dashboard">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:12px;flex-wrap:wrap;">
+    <div>
+      <h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(28px,3.5vw,40px);font-weight:300;color:#111827;margin-bottom:6px;">Firm <span style="color:#f26b3a;font-style:italic;">Correspondence</span></h1>
+      <p style="font-size:14px;color:#6b7280;">Secure real-time correspondence channel between clients, architects, and structural planners.</p>
+    </div>
+  </div>
+
+  <div class="chat-container">
+    <!-- Left Conversation List -->
+    <div class="chat-list-panel">
+      <div class="chat-list-header">
+        <h3 class="chat-list-title">Conversations</h3>
+      </div>
+      <div class="chat-list-items">
+        <div class="chat-item active" onclick="switchThread('Elena Morais', 'Principal Architect', 'Active Now')">
+          <div class="chat-avatar" style="background:#fff1ec; color:#f26b3a;">EM</div>
+          <div class="chat-item-details">
+            <div class="chat-item-name">Elena Morais <span class="unread-badge"></span></div>
+            <div class="chat-item-msg">Penthouse ceiling sketches are complete...</div>
+          </div>
+        </div>
+        <div class="chat-item" onclick="switchThread('James Okafor', 'Interior Director', 'Active 2h ago')">
+          <div class="chat-avatar" style="background:#f0f4ff; color:#4f46e5;">JO</div>
+          <div class="chat-item-details">
+            <div class="chat-item-name">James Okafor <span style="font-size:10px; color:#9ca3af; font-weight:normal;">2h ago</span></div>
+            <div class="chat-item-msg">Timber floor alternatives look excellent...</div>
+          </div>
+        </div>
+        <div class="chat-item" onclick="switchThread('Yuki Tanaka', 'Urban Planner', 'Away')">
+          <div class="chat-avatar" style="background:#f0fdf4; color:#16a34a;">YT</div>
+          <div class="chat-item-details">
+            <div class="chat-item-name">Yuki Tanaka <span style="font-size:10px; color:#9ca3af; font-weight:normal;">Yesterday</span></div>
+            <div class="chat-item-msg">Zoning maps submitted to city board.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Chat Thread -->
+    <div class="chat-thread-panel">
+      <div class="chat-thread-header">
+        <div class="chat-avatar" id="activeAvatar" style="background:#fff1ec; color:#f26b3a;">EM</div>
+        <div>
+          <div class="chat-thread-name" id="activeName">Elena Morais</div>
+          <div class="chat-thread-status" id="activeStatus">Principal Architect · Active Now</div>
+        </div>
+      </div>
+
+      <!-- Messages Stream -->
+      <div class="chat-messages" id="chatStream">
+        <div class="msg-bubble received">
+          Hi! I've updated the penthouse interior sketches based on your feedback. Please check them out.
+          <span class="msg-meta">10:24 AM</span>
+        </div>
+        <div class="msg-bubble sent">
+          Excellent, did you adjust the lighting recesses in the lobby floor plan too?
+          <span class="msg-meta">10:28 AM</span>
+        </div>
+        <div class="msg-bubble received">
+          Yes, all recessed downlights are now centered along structural framing boundaries.
+          <span class="msg-meta">10:30 AM</span>
+        </div>
+      </div>
+
+      <!-- Typing Input -->
+      <form class="chat-typing-panel" onsubmit="event.preventDefault(); navigateWithParams('404.html');">
+        <input type="text" placeholder="Type an architectural response..." class="chat-input" id="chatInput" required>
+        <button type="submit" class="btn-send">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+function getParam(name) {
+  const url = new URL(window.location.href);
+  return url.searchParams.get(name);
+}
+function navigateWithParams(page) {
+  window.location.href = page + window.location.search;
+}
+const role = getParam('role');
+const emailParam = getParam('email') || 'john@gmail.com';
+const nameParam = getParam('name') || (emailParam === 'john@gmail.com' ? 'Dr. Jane Smith' : '');
+
+const roleData = {
+  client: { name: nameParam || 'Dr. Jane Smith', email: emailParam || 'john@gmail.com' },
+  architect: { name: nameParam || 'Dr. Jane Smith', email: emailParam || 'john@gmail.com' }
+};
+
+const data = roleData[role] || roleData['client'];
+
+// Update user details
+const emailEl = document.getElementById('userEmail');
+if (emailEl) {
+  emailEl.innerHTML = data.email + ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+}
+const profileNameEl = document.getElementById('profileName');
+if (profileNameEl) {
+  profileNameEl.textContent = data.name;
+}
+const profileEmailEl = document.getElementById('profileEmail');
+if (profileEmailEl) {
+  profileEmailEl.textContent = data.email;
+}
+
+// Profile menu toggle
+const trigger = document.getElementById('profileTrigger');
+const menu = document.getElementById('profileMenu');
+if (trigger && menu) {
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = menu.style.display === 'block';
+    menu.style.display = isOpen ? 'none' : 'block';
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target) && !trigger.contains(e.target)) {
+      menu.style.display = 'none';
+    }
+  });
+}
+
+// Send dynamic message in thread
+function sendMessage(e) {
+  e.preventDefault();
+  const input = document.getElementById('chatInput');
+  const stream = document.getElementById('chatStream');
+  if (!input || !stream) return;
+  
+  const text = input.value.trim();
+  if (!text) return;
+  
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble sent';
+  bubble.innerHTML = `${text} <span class="msg-meta">Just now</span>`;
+  
+  stream.appendChild(bubble);
+  input.value = '';
+  stream.scrollTop = stream.scrollHeight;
+  
+  // Fake auto-response
+  setTimeout(() => {
+    const reply = document.createElement('div');
+    reply.className = 'msg-bubble received';
+    reply.innerHTML = `Noted. I'll pass this immediately to our field engineers to ensure alignments are set in concrete. <span class="msg-meta">Just now</span>`;
+    stream.appendChild(reply);
+    stream.scrollTop = stream.scrollHeight;
+    showToast('New message received from Elena!');
+  }, 1800);
+}
+
+// Switch Chat Threads
+function switchThread(name, title, status) {
+  document.getElementById('activeName').textContent = name;
+  document.getElementById('activeStatus').textContent = title + ' · ' + status;
+  
+  // Update avatar acronym
+  const parts = name.split(' ');
+  const acronym = parts[0][0] + parts[1][0];
+  const avatar = document.getElementById('activeAvatar');
+  avatar.textContent = acronym;
+  
+  // Toggle active list highlights
+  const items = document.querySelectorAll('.chat-item');
+  items.forEach(item => {
+    const itemTitle = item.querySelector('.chat-item-name').textContent;
+    if (itemTitle.includes(name)) {
+      item.classList.add('active');
+      const badge = item.querySelector('.unread-badge');
+      if (badge) badge.style.display = 'none'; // Clear unread
+    } else {
+      item.classList.remove('active');
+    }
+  });
+  
+  // Set thread specific messages
+  const stream = document.getElementById('chatStream');
+  if (name.includes('Elena')) {
+    stream.innerHTML = `
+      <div class="msg-bubble received">
+        Hi! I've updated the penthouse interior sketches based on your feedback. Please check them out.
+        <span class="msg-meta">10:24 AM</span>
+      </div>
+      <div class="msg-bubble sent">
+        Excellent, did you adjust the lighting recesses in the lobby floor plan too?
+        <span class="msg-meta">10:28 AM</span>
+      </div>
+      <div class="msg-bubble received">
+        Yes, all recessed downlights are now centered along structural framing boundaries.
+        <span class="msg-meta">10:30 AM</span>
+      </div>
+    `;
+  } else if (name.includes('James')) {
+    stream.innerHTML = `
+      <div class="msg-bubble received">
+        The custom marble samples from the Italian quarry have arrived. They look perfect in the studio.
+        <span class="msg-meta">Yesterday</span>
+      </div>
+      <div class="msg-bubble sent">
+        That is great news. Did you order the travertine tile samples for the foyer flooring?
+        <span class="msg-meta">Yesterday</span>
+      </div>
+      <div class="msg-bubble received">
+        Yes, the travertine tile samples are shipping out tomorrow.
+        <span class="msg-meta">Yesterday</span>
+      </div>
+    `;
+  } else {
+    stream.innerHTML = `
+      <div class="msg-bubble received">
+        The zoning application is locked! City planning board reviews are scheduled for next Friday.
+        <span class="msg-meta">May 28</span>
+      </div>
+      <div class="msg-bubble sent">
+        Fabulous, do we need to provide extra seismic or environmental audits?
+        <span class="msg-meta">May 29</span>
+      </div>
+      <div class="msg-bubble received">
+        All sets have been verified. Everything looks clean and approved!
+        <span class="msg-meta">May 29</span>
+      </div>
+    `;
+  }
+}
+
+// Reusable Toast
+function showToast(message) {
+  let container = document.getElementById('toastContainer');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.style.cssText = 'position:fixed; bottom:30px; right:30px; z-index:9999; display:flex; flex-direction:column; gap:10px;';
+    document.body.appendChild(container);
+  }
+  const toast = document.createElement('div');
+  toast.style.cssText = 'background:#111827; color:#ffffff; font-family:"Barlow", sans-serif; font-size:14px; font-weight:500; padding:16px 24px; border-radius:12px; box-shadow:0 15px 40px rgba(0,0,0,0.15); border-left:4px solid #f26b3a; display:flex; align-items:center; gap:10px; opacity:0; transform:translateY(20px); transition:all 0.4s cubic-bezier(0.16, 1, 0.3, 1);';
+  toast.innerHTML = `<span style="color:#f26b3a;">✓</span> <span>${message}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => { toast.style.opacity = '1'; toast.style.transform = 'translateY(0)'; }, 10);
+  setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateY(-20px)'; setTimeout(() => toast.remove(), 400); }, 3500);
+}
+</script>
+<script src="main.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

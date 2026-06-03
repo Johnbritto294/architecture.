@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stackly — Architecture & Interior Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">
+      <img src="images/stacklylogo.webp" alt="Stackly" width="60" height="60">
+    </div>
+    <div class="loader-text">STACKLY</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <div class="loader-sub">Architecture & Interior Design</div>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+
+<!-- BACKGROUND PARTICLES -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+   <div class="nav-inner">
+          <a href="index.html" class="nav-brand" onclick="if(window.location.pathname.endsWith('index.html')){event.preventDefault();document.getElementById('loader').classList.add('show');setTimeout(function(){location.reload();},600);}else{document.getElementById('loader').classList.add('show');}">
+       <img src="images/stacklylogo.webp" alt="Stackly" class="nav-logo">
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <div class="nav-mobile-header">
+    <a href="index.html" class="nav-brand" onclick="if(window.location.pathname.endsWith('index.html')){event.preventDefault();document.getElementById('loader').classList.add('show');setTimeout(function(){location.reload();},600);}else{document.getElementById('loader').classList.add('show');}">
+          <img src="images/stacklylogo.webp" alt="Stackly" class="nav-mobile-logo">
+        </a>
+        <button class="nav-close" id="navClose" aria-label="Close menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="nav-mobile-buttons">
+        <a href="login.html" class="btn-nav-mobile btn-secondary">Login</a>
+        <a href="signup.html" class="btn-nav-mobile btn-primary-mobile">Get Started</a>
+      </div>
+      <li><a href="index.html" class="nav-link active">Home</a></li>
+      <li><a href="features.html" class="nav-link">Features</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-end">
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-actions">
+         <a href="login.html" class="btn-nav">Sign In</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg">
+    <img src="images/hero-bg.webp" alt="" class="hero-img" loading="eager">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag reveal-up">AWARD WINNING STUDIO · EST. 2014</div>
+    <h1 class="hero-title reveal-up">
+      <span class="line">We Build</span>
+      <span class="line italic">Timeless</span>
+      <span class="line">Spaces</span>
+    </h1>
+    <p class="hero-desc reveal-up">Transforming visions into architectural masterpieces. From concept to completion, we craft environments that inspire and endure.</p>
+    <div class="hero-cta reveal-up">
+      <a href="404.html" class="btn-primary">Our Services</a>
+      <a href="404.html" class="btn-ghost">Explore Studio</a>
+    </div>
+  </div>
+  <div class="hero-stats reveal-up">
+    <div class="stat"><span class="stat-num" data-count="280">0</span><span class="stat-label">Projects</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-num" data-count="15">0</span><span class="stat-label">Years</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-num" data-count="48">0</span><span class="stat-label">Awards</span></div>
+    <div class="stat-div"></div>
+    <div class="stat"><span class="stat-num" data-count="120">0</span><span class="stat-label">Clients</span></div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Architecture</span><span class="dot">·</span>
+    <span>Interior Design</span><span class="dot">·</span>
+    <span>Urban Planning</span><span class="dot">·</span>
+    <span>Landscape</span><span class="dot">·</span>
+    <span>Restoration</span><span class="dot">·</span>
+    <span>Architecture</span><span class="dot">·</span>
+    <span>Interior Design</span><span class="dot">·</span>
+    <span>Urban Planning</span><span class="dot">·</span>
+    <span>Landscape</span><span class="dot">·</span>
+    <span>Restoration</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features" class="features">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">Why Choose Us</span>
+      <h2 class="section-title">Crafted With<br><em>Precision</em></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal-up" style="--d:0s; background-image: url('images/hero-bg-2.webp');">
+        <div class="feature-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M8 40V20L24 8l16 12v20H30V28H18v12H8z" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <h3>Architectural Design</h3><p>Blending form with function, our designs stand as a testament to innovation and artistic excellence.</p><div class="feature-line"></div></div>
+      <div class="feature-card reveal-up" style="--d:0.1s; background-image: url('images/hero-bg-3.webp');">
+        <div class="feature-icon"><svg viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6 18h36M18 6v36" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <h3>Space Planning</h3><p>Optimized layouts that maximize utility while maintaining aesthetic coherence throughout every room.</p><div class="feature-line"></div></div>
+      <div class="feature-card reveal-up" style="--d:0.2s; background-image: url('images/hero-bg-4.webp');">
+        <div class="feature-icon"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="1.5"/><path d="M24 8v16l10 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3>Timely Delivery</h3><p>Rigorous project management ensures every milestone is met without compromising quality standards.</p><div class="feature-line"></div></div>
+      <div class="feature-card reveal-up" style="--d:0.3s; background-image: url('images/hero-bg-5.webp');">
+        <div class="feature-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4L44 14v20L24 44 4 34V14L24 4z" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <h3>Sustainable Build</h3><p>Eco-conscious materials and energy-efficient designs that contribute positively to the environment.</p><div class="feature-line"></div></div>
+      <div class="feature-card reveal-up" style="--d:0.4s; background-image: url('images/hero-bg-6.webp');">
+        <div class="feature-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M6 42l10-16 8 8 10-20 14 28H6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+        <h3>3D Visualization</h3><p>Photorealistic renders that bring concepts to life before a single brick is laid.</p><div class="feature-line"></div></div>
+      <div class="feature-card reveal-up" style="--d:0.5s; background-image: url('images/hero-bg-7.webp');">
+        <div class="feature-icon"><svg viewBox="0 0 48 48" fill="none"><path d="M14 8h20v32H14V8zM20 8V4h8v4M10 16h28M10 32h28" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <h3>Interior Curation</h3><p>Thoughtful selection of furnishings, textures, and materials that define a living experience.</p><div class="feature-line"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">What We Do</span>
+      <h2 class="section-title">Our<br><em>Services</em></h2>
+    </div>
+    <div class="services-layout">
+      <div class="service-item reveal-up" style="--d:0s">
+        <div class="service-num">01</div>
+        <div class="service-body">
+          <h3>Residential Architecture</h3>
+          <p>Bespoke homes designed to reflect your personality and lifestyle, from intimate cottages to expansive estates.</p>
+          <a href="404.html" class="service-link">Start Project <span>→</span></a>
+        </div>
+        <div class="service-img-wrap">
+          <img src="images/modern-residential.webp" alt="Residential" loading="lazy">
+        </div>
+      </div>
+      <div class="service-item reveal-up" style="--d:0.15s">
+        <div class="service-num">02</div>
+        <div class="service-body">
+          <h3>Commercial Spaces</h3>
+          <p>Functional yet inspiring work environments that enhance productivity and reflect corporate identity.</p>
+          <a href="404.html" class="service-link">Start Project <span>→</span></a>
+        </div>
+        <div class="service-img-wrap">
+          <img src="images/commercial-tower.webp" alt="Commercial" loading="lazy">
+        </div>
+      </div>
+      <div class="service-item reveal-up" style="--d:0.3s">
+        <div class="service-num">03</div>
+        <div class="service-body">
+          <h3>Urban Development</h3>
+          <p>Large-scale planning that creates vibrant communities with thoughtful integration of public space.</p>
+          <a href="404.html" class="service-link">Start Project <span>→</span></a>
+        </div>
+        <div class="service-img-wrap">
+          <img src="images/urban-planning.webp" alt="Urban" loading="lazy">
+        </div>
+      </div>
+      <div class="service-item reveal-up" style="--d:0.45s">
+        <div class="service-num">04</div>
+        <div class="service-body">
+          <h3>Interior Design</h3>
+          <p>Complete interior solutions — from concept moodboards to final styling — that transform raw space into living art.</p>
+          <a href="404.html" class="service-link">Start Project <span>→</span></a>
+        </div>
+        <div class="service-img-wrap">
+          <img src="images/interior-luxury.webp" alt="Interior" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-visual reveal-left">
+        <div class="about-img-main">
+          <img src="images/about-bg.webp" alt="About Stackly" loading="lazy">
+        </div>
+        <div class="about-badge">
+          <span class="badge-num">15</span>
+          <span class="badge-text">Years of<br>Excellence</span>
+        </div>
+      </div>
+      <div class="about-content reveal-right">
+        <span class="section-tag">About Stackly</span>
+        <h2 class="section-title">Design That<br><em>Speaks</em></h2>
+        <p class="about-lead">Founded in 2009, Stackly has grown from a small studio into a globally recognized name in architectural excellence.</p>
+        <p class="about-body">We believe architecture is not merely about buildings — it is about the human experiences those buildings enable. Every project begins with deep listening, followed by rigorous analysis, and culminates in design solutions that exceed expectations.</p>
+        <div class="about-values">
+          <div class="value">
+            <div class="value-dot"></div>
+            <span>Innovation First</span>
+          </div>
+          <div class="value">
+            <div class="value-dot"></div>
+            <span>Sustainable Design</span>
+          </div>
+          <div class="value">
+            <div class="value-dot"></div>
+            <span>Client Partnership</span>
+          </div>
+        </div>
+        <a href="404.html" class="btn-primary">Join Our Studio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">Our People</span>
+      <h2 class="section-title">The Minds<br><em>Behind</em></h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal-up" style="--d:0s">
+        <div class="team-img-wrap">
+          <img src="images/team-headshot-1.webp" alt="Elena Morais" loading="lazy">
+          <div class="team-overlay">
+
+          </div>
+        </div>
+        <h4>Elena Morais</h4>
+        <span>Principal Architect</span>
+      </div>
+      <div class="team-card reveal-up" style="--d:0.12s">
+        <div class="team-img-wrap">
+          <img src="images/team-headshot-2.webp" alt="James Okafor" loading="lazy">
+          <div class="team-overlay">
+
+          </div>
+        </div>
+        <h4>James Okafor</h4>
+        <span>Interior Director</span>
+      </div>
+      <div class="team-card reveal-up" style="--d:0.24s">
+        <div class="team-img-wrap">
+          <img src="images/team-headshot-3.webp" alt="Yuki Tanaka" loading="lazy">
+          <div class="team-overlay">
+
+          </div>
+        </div>
+        <h4>Yuki Tanaka</h4>
+        <span>Urban Planner</span>
+      </div>
+      <div class="team-card reveal-up" style="--d:0.36s">
+        <div class="team-img-wrap">
+          <img src="images/team-headshot-4.webp" alt="Sara Lindqvist" loading="lazy">
+          <div class="team-overlay">
+
+          </div>
+        </div>
+        <h4>Sara Lindqvist</h4>
+        <span>Design Strategist</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" class="blog">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">Latest Thoughts</span>
+      <h2 class="section-title">From The<br><em>Studio</em></h2>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal-up" style="--d:0s">
+        <div class="blog-img">
+          <img src="images/blog-bg-3.webp" alt="Blog 1" loading="lazy">
+          <div class="blog-cat">Architecture</div>
+        </div>
+        <div class="blog-body">
+          <span class="blog-date">May 14, 2025</span>
+          <h3>The Return of Brutalism in Contemporary Design</h3>
+          <p>How raw concrete and bold geometries are reshaping the urban skyline in unexpected ways.</p>
+          <a href="404.html" class="blog-link">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal-up" style="--d:0.15s">
+        <div class="blog-img">
+          <img src="images/blog-bg-4.webp" alt="Blog 2" loading="lazy">
+          <div class="blog-cat">Interior</div>
+        </div>
+        <div class="blog-body">
+          <span class="blog-date">April 28, 2025</span>
+          <h3>Biophilic Design: Bringing Nature Into Built Environments</h3>
+          <p>Exploring the science and art of integrating living elements into interior spaces for wellbeing.</p>
+          <a href="404.html" class="blog-link">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal-up" style="--d:0.3s">
+        <div class="blog-img">
+          <img src="images/blog-bg-5.webp" alt="Blog 3" loading="lazy">
+          <div class="blog-cat">Sustainability</div>
+        </div>
+        <div class="blog-body">
+          <span class="blog-date">March 10, 2025</span>
+          <h3>Net-Zero Architecture: Building for a Sustainable Tomorrow</h3>
+          <p>How cutting-edge materials and passive strategies are redefining what it means to build green.</p>
+          <a href="404.html" class="blog-link">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-info reveal-left">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Start Your<br><em>Project</em></h2>
+        <p>Ready to transform your vision into reality? Reach out and let's begin the conversation.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <div><strong>Address</strong><span>12 Bauhaus Lane, Design District, NY 10001</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.7A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <div><strong>Phone</strong><span>+1 (212) 555-0192</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.5"/><path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <div><strong>Email</strong><span>hello@stackly.design</span></div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="404.html" class="soc-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="404.html" class="soc-btn" aria-label="Twitter">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+          <a href="404.html" class="soc-btn" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" stroke="currentColor" stroke-width="1.5"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+          <a href="404.html" class="soc-btn" aria-label="Pinterest">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.23-5.22 1.23-5.22s-.31-.63-.31-1.57c0-1.47.85-2.57 1.91-2.57.9 0 1.34.68 1.34 1.49 0 .91-.58 2.27-.88 3.53-.25 1.05.52 1.91 1.56 1.91 1.87 0 3.12-2.4 3.12-5.24 0-2.16-1.46-3.68-3.55-3.68-2.42 0-3.84 1.81-3.84 3.69 0 .73.28 1.51.63 1.94.07.08.08.15.06.23-.06.26-.2.82-.23.94-.04.15-.13.18-.3.11C6.78 13.09 6 11.27 6 9.84c0-2.85 2.07-5.47 5.97-5.47 3.13 0 5.57 2.23 5.57 5.21 0 3.11-1.96 5.61-4.68 5.61-.91 0-1.77-.47-2.07-1.03l-.56 2.1c-.2.78-.75 1.75-1.12 2.34.84.26 1.73.4 2.65.4 5.52 0 10-4.48 10-10S17.52 2 12 2z" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal-right">
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="John Doe" required id="fullName" oninput="this.value=this.value.replace(/[^A-Za-z\s]/g,'')" onblur="this.value=this.value.trim()">
+              <div class="form-line"></div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="john@example.com" required id="email">
+              <div class="form-line"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Service Interested In</label>
+            <select required id="service">
+              <option value="">Select a service</option>
+              <option>Residential Architecture</option>
+              <option>Commercial Spaces</option>
+              <option>Urban Development</option>
+              <option>Interior Design</option>
+            </select>
+            <div class="form-line"></div>
+          </div>
+          <div class="form-group">
+            <label>Your Message</label>
+            <textarea placeholder="Tell us about your project..." rows="5" required id="message"></textarea>
+            <div class="form-line"></div>
+          </div>
+          <button type="submit" class="btn-primary">Send Message</button>
+          <div id="form-error" class="form-error" style="display:none">Please fill all fields correctly.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-brand footer-brand-logo">
+          <img src="images/stacklylogo.webp" alt="Stackly" class="nav-logo">
+        </a>
+        <p>Designing spaces that endure. Architecture & interior design rooted in craft, culture, and client vision.</p>
+        <div class="footer-socials">
+          <a href="404.html" class="fs" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="404.html" class="fs" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="404.html" class="fs" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" stroke="currentColor" stroke-width="1.5"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="404.html" class="fs" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="404.html">Residential Architecture</a></li>
+          <li><a href="404.html">Commercial Spaces</a></li>
+          <li><a href="404.html">Urban Development</a></li>
+          <li><a href="404.html">Interior Design</a></li>
+          <li><a href="404.html">3D Visualization</a></li>
+          <li><a href="404.html">Projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h5>Newsletter</h5>
+        <p>Sign up for exclusive offers, early access deals, and Stackly news.</p>
+        <form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="Your email" required id="newsletterEmail"><button type="submit">Subscribe</button></form>
+        <div class="footer-phone"><span class="footer-phone-label">Phone Support</span><span class="footer-phone-hours">24 Hours a Day</span><div class="footer-phone-number">+91 70107 92745</div></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Stackly Design Studio. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="404.html">Privacy Policy</a>
+        <a href="404.html">Terms of Use</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+<script src="main.js"></script>
+</body>
+</html>
+
+

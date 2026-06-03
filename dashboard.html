@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Dashboard — Stackly Architecture</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+  
+<div id="loader"><div class="loader-inner"><div class="loader-logo"><img src="images/stacklylogo.webp" alt="Stackly" width="60" height="60"></div><div class="loader-text">STACKLY</div><div class="loader-bar"><div class="loader-fill"></div></div><div class="loader-sub">Architecture Dashboard</div></div></div>
+<nav id="dashNav" style="height:68px;background:#ffffff;border-bottom:1px solid #e7ecf2;position:sticky;top:0;z-index:100;min-width:0;">
+  <div style="display:flex;align-items:center;justify-content:space-between;width:100%;height:100%;max-width:1300px;margin:0 auto;padding:0 24px;">
+  <div id="brand" style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;letter-spacing:4px;color:#f26b3a;cursor:pointer;line-height:1.1;" onclick="window.location.href='index.html'">STACKLY<br><span style="font-size:11px;font-weight:600;letter-spacing:2.5px;">ARCHITECTURE</span></div>
+  <button id="navToggle" aria-label="Toggle navigation" style="display:none;background:none;border:1px solid #e7ecf2;border-radius:10px;padding:8px 12px;cursor:pointer;align-items:center;justify-content:center;">
+    <span style="display:block;width:20px;height:2px;background:#111827;margin:3px 0;transition:transform .35s,opacity .3s;"></span>
+    <span style="display:block;width:20px;height:2px;background:#111827;margin:3px 0;"></span>
+    <span style="display:block;width:20px;height:2px;background:#111827;margin:3px 0;transition:transform .35s,opacity .3s;"></span>
+  </button>
+   <div id="navLinks" style="display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:nowrap;overflow:visible;min-width:0;white-space:nowrap;">
+     <a href="javascript:void(0)" onclick="navigateWithParams('dashboard.html')" class="pill-nav active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>Dashboard</a>
+     <a href="javascript:void(0)" onclick="navigateWithParams('blueprints.html')" class="pill-nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>Blueprints</a>
+    <a href="javascript:void(0)" onclick="navigateWithParams('site_progress.html')" class="pill-nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Site Progress</a>
+     <a href="javascript:void(0)" onclick="navigateWithParams('messages.html')" class="pill-nav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Messages</a>
+   </div>
+   <div style="position:relative;">
+    <button id="profileTrigger" style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:6px 6px 6px 6px;border-radius:999px;border:1px solid #e7ecf2;background:#fff;font-family:inherit;">
+      <div style="width:36px;height:36px;border-radius:50%;background:#f5e9df;border:1px solid #f3d6c6;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+        <img src="images/team-headshot-1.webp" alt="Profile" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <span style="font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:#0f172a;padding-right:4px;">john@gmail.com</span>
+      <svg id="profileChev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" style="transition:transform 0.2s ease;"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div id="profileMenu" style="position:absolute;top:calc(100% + 10px);right:0;width:260px;background:#ffffff;border:1px solid #e7ecf2;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.08);z-index:200;overflow:hidden;padding:0;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;">
+      <div style="padding:16px 18px 14px;border-bottom:1px solid #f1f5f9;">
+        <div style="min-width:0;">
+          <div id="profileName" style="font-family:'Barlow',sans-serif;font-size:16px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Dr. Jane Smith</div>
+          <div id="profileEmail" style="font-family:'Barlow',sans-serif;font-size:13px;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">john@gmail.com</div>
+        </div>
+      </div>
+      <div style="padding:6px 8px;">
+        <a href="javascript:void(0)" onclick="navigateWithParams('404.html')" class="profile-menu-item" style="display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:6px;color:#0f172a;text-decoration:none;font-family:'Barlow',sans-serif;font-size:15px;font-weight:500;transition:background 0.15s;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#475569;flex-shrink:0;"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="profileOpt1">My Profile</span>
+        </a>
+        <a href="javascript:void(0)" onclick="navigateWithParams('404.html')" class="profile-menu-item" style="display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:6px;color:#0f172a;text-decoration:none;font-family:'Barlow',sans-serif;font-size:15px;font-weight:500;transition:background 0.15s;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#475569;flex-shrink:0;"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+          <span id="profileOpt3">Grants</span>
+        </a>
+        <div style="height:1px;background:#f1f5f9;margin:6px 2px;"></div>
+        <a href="index.html" class="profile-menu-item" style="display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:6px;color:#0f172a;text-decoration:none;font-family:'Barlow',sans-serif;font-size:15px;font-weight:500;transition:background 0.15s;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#475569;flex-shrink:0;"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Back To Home
+        </a>
+        <a href="login.html" class="profile-menu-item" style="display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:6px;color:#ef4444;text-decoration:none;font-family:'Barlow',sans-serif;font-size:15px;font-weight:500;transition:background 0.15s;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#ef4444;flex-shrink:0;"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </a>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var trigger = document.getElementById('profileTrigger');
+      var menu = document.getElementById('profileMenu');
+      var chev = document.getElementById('profileChev');
+      if (trigger && menu && chev) {
+        trigger.addEventListener('click', function(e) {
+          e.stopPropagation();
+          var isOpen = menu.classList.contains('open');
+          if (isOpen) {
+            menu.classList.remove('open');
+            chev.style.transform = 'rotate(0deg)';
+          } else {
+            menu.classList.add('open');
+            chev.style.transform = 'rotate(180deg)';
+          }
+        });
+        document.addEventListener('click', function(e) {
+          if (!trigger.contains(e.target) && !menu.contains(e.target)) {
+            menu.classList.remove('open');
+            chev.style.transform = 'rotate(0deg)';
+          }
+        });
+      }
+    })();
+  </script>
+</nav>
+
+<section class="dashboard">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:32px;flex-wrap:wrap;">
+    <div>
+      <h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(28px,3.5vw,40px);font-weight:300;color:#111827;margin-bottom:6px;">Welcome back, <span style="color:#f26b3a;font-style:italic;" id="userName">User</span></h1>
+      <p style="font-size:14px;color:#6b7280;">Here's what's happening with your architecture projects today.</p>
+    </div>
+  </div>
+
+   <div class="stats-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;">
+    <div class="dash-stat" onclick="navigateWithParams('404.html')">
+      <div class="dash-stat-icon" style="background:#fff4f0;border:1px solid #ffe9e1;color:#f26b3a;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+      <div><div class="dash-stat-label" id="stat1Label">Upcoming Meetings</div><div class="dash-stat-value" id="stat1Value">4</div></div>
+    </div>
+    <div class="dash-stat" onclick="navigateWithParams('404.html')">
+      <div class="dash-stat-icon" style="background:#f0f4ff;border:1px solid #e5ecff;color:#4f46e5;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
+      <div><div class="dash-stat-label" id="stat2Label">Active Projects</div><div class="dash-stat-value" id="stat2Value">12</div></div>
+    </div>
+    <div class="dash-stat" onclick="navigateWithParams('404.html')">
+      <div class="dash-stat-icon" style="background:#fff8e1;border:1px solid #ffeeba;color:#d97706;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <div><div class="dash-stat-label" id="stat3Label">Pending Reviews</div><div class="dash-stat-value" id="stat3Value">8</div></div>
+    </div>
+    <div class="dash-stat" onclick="navigateWithParams('404.html')">
+      <div class="dash-stat-icon" style="background:#f0fdf4;border:1px solid #dcfce7;color:#16a34a;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+      <div><div class="dash-stat-label" id="stat4Label">Unread Messages</div><div class="dash-stat-value" id="stat4Value">5</div></div>
+    </div>
+  </div>
+
+   <div style="margin-bottom:48px;">
+    <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,2.5vw,28px);font-weight:400;color:#111827;margin-bottom:20px;">Quick Actions</h2>
+    <div class="actions-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+      <a href="javascript:void(0)" onclick="navigateWithParams('404.html')" class="dash-quick">
+        <div class="dash-quick-icon" style="background:#fff1ec;border:1px solid #ffe9e1;color:#f26b3a;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <span id="action1Text">Schedule Meeting</span>
+      </a>
+      <a href="javascript:void(0)" onclick="navigateWithParams('404.html')" class="dash-quick">
+        <div class="dash-quick-icon" style="background:#f0f4ff;border:1px solid #e5ecff;color:#4f46e5;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <span id="action2Text">Send Message</span>
+      </a>
+      <a href="javascript:void(0)" onclick="navigateWithParams('404.html')" class="dash-quick">
+        <div class="dash-quick-icon" style="background:#fff8e1;border:1px solid #ffeeba;color:#d97706;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6"/></svg></div>
+        <span id="action3Text">Submit Blueprints</span>
+      </a>
+      <a href="javascript:void(0)" onclick="navigateWithParams('404.html')" class="dash-quick">
+        <div class="dash-quick-icon" style="background:#f0fdf4;border:1px solid #dcfce7;color:#16a34a;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
+        <span id="action4Text">Client Approvals</span>
+      </a>
+    </div>
+  </div>
+
+  <div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+      <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,2.5vw,28px);font-weight:400;color:#111827;margin:0;">Active Projects</h2>
+      <a href="javascript:void(0)" onclick="navigateWithParams('404.html')" style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#f26b3a;text-decoration:none;">View All <span style="font-size:16px;">→</span></a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="dash-card" style="cursor:pointer; transition:all 0.3s;" onclick="navigateWithParams('404.html')" onmouseenter="this.style.borderColor='#f26b3a'; this.style.transform='translateY(-2px)';" onmouseleave="this.style.borderColor='#e8ecf1'; this.style.transform='none';">
+        <div class="dash-badge" style="color:#f4a261;background:rgba(244,162,97,0.08);border:1px solid rgba(244,162,97,0.25);">JA</div>
+        <div>
+          <div class="dash-card-title">Residential Tower - Mumbai</div>
+          <div class="dash-card-authors">Morais E, Okafor J, Tanaka Y</div>
+          <div class="dash-card-journal" style="font-family:'Barlow Condensed',sans-serif;font-style:normal;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;">Residential High-Rise</div>
+          <div class="dash-card-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 2.4k views</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> 12 revisions</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> 345 blueprints</span>
+          </div>
+        </div>
+        <div class="dash-card-date">Mar 2026</div>
+      </div>
+      <div class="dash-card" style="cursor:pointer; transition:all 0.3s;" onclick="navigateWithParams('404.html')" onmouseenter="this.style.borderColor='#f26b3a'; this.style.transform='translateY(-2px)';" onmouseleave="this.style.borderColor='#e8ecf1'; this.style.transform='none';">
+        <div class="dash-badge" style="color:#f4a261;background:rgba(244,162,97,0.08);border:1px solid rgba(244,162,97,0.25);">AI</div>
+        <div>
+          <div class="dash-card-title">Commercial Complex - Bangalore</div>
+          <div class="dash-card-authors">Okafor J, Lindqvist S</div>
+          <div class="dash-card-journal" style="font-family:'Barlow Condensed',sans-serif;font-style:normal;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1px;">Commercial Landmark</div>
+          <div class="dash-card-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 1.8k views</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> 8 revisions</span>
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> 210 blueprints</span>
+          </div>
+        </div>
+        <div class="dash-card-date">Feb 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function getParam(name) {
+  const url = new URL(window.location.href);
+  return url.searchParams.get(name);
+}
+function navigateWithParams(page) {
+  window.location.href = page + window.location.search;
+}
+const role = getParam('role');
+const emailParam = getParam('email') || 'john@gmail.com';
+const nameParam = getParam('name') || emailParam.split('@')[0];
+
+const roleData = {
+  client: {
+    userName: nameParam,
+    name: nameParam,
+    email: emailParam,
+    stat1Label: 'Upcoming Meetings',
+    stat1Value: '4',
+    stat2Label: 'Active Studies',
+    stat2Value: '12',
+    stat3Label: 'Pending Reviews',
+    stat3Value: '8',
+    stat4Label: 'Unread Messages',
+    stat4Value: '5',
+    action1Text: 'Schedule Meeting',
+    action2Text: 'Send Message',
+    action3Text: 'Submit Blueprints',
+    action4Text: 'Client Approvals',
+    profileOpt1: 'My Profile',
+    profileOpt2: 'Lab Settings',
+    profileOpt3: 'Grants',
+  },
+  architect: {
+    userName: nameParam,
+    name: nameParam,
+    email: emailParam,
+    stat1Label: 'Meetings Today',
+    stat1Value: '3',
+    stat2Label: 'Blueprints Reviewed',
+    stat2Value: '18',
+    stat3Label: 'Site Audits',
+    stat3Value: '6',
+    stat4Label: 'Pending Approvals',
+    stat4Value: '4',
+    action1Text: 'Review Site Audits',
+    action2Text: 'Update Blueprints',
+    action3Text: 'Approve Materials',
+    action4Text: 'Client Presentations',
+    profileOpt1: 'Architect Profile',
+    profileOpt2: 'Studio Settings',
+    profileOpt3: 'Portfolios',
+  }
+};
+
+const data = roleData[role] || roleData['client'];
+['userName','stat1Label','stat1Value','stat2Label','stat2Value','stat3Label','stat3Value','stat4Label','stat4Value','action1Text','action2Text','action3Text','action4Text','profileOpt1','profileOpt2','profileOpt3'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.textContent = data[id];
+});
+
+// Dynamically update user email trigger in navbar
+const emailEl = document.getElementById('userEmail');
+if (emailEl) {
+  emailEl.innerHTML = data.email + ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+}
+
+// Dynamically update profile menu name & email
+const profileNameEl = document.getElementById('profileName');
+if (profileNameEl) {
+  profileNameEl.textContent = data.name;
+}
+const profileEmailEl = document.getElementById('profileEmail');
+if (profileEmailEl) {
+  profileEmailEl.textContent = data.email;
+}
+
+
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+if (navToggle && navLinks) {
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+}
+
+// Interactive Modal Controller
+function openInteractiveModal(type) {
+  const modal = document.getElementById('interactiveModal');
+  const modalContent = document.getElementById('modalContent');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  const modalIconContainer = document.getElementById('modalIconContainer');
+  const primaryBtn = document.getElementById('modalPrimaryBtn');
+  
+  if (!modal || !modalContent) return;
+  
+  // Clean up previous event listeners on primary button by replacing it with a clone
+  const newPrimaryBtn = primaryBtn.cloneNode(true);
+  primaryBtn.parentNode.replaceChild(newPrimaryBtn, primaryBtn);
+  
+  let title = '';
+  let bodyHTML = '';
+  let iconHTML = '';
+  let primaryLabel = 'Confirm';
+  let primaryAction = () => closeModal();
+  let iconBg = '#fff1ec';
+  let iconColor = '#f26b3a';
+  
+  switch(type) {
+    case 'meetings':
+      title = 'Consultations & Meetings';
+      iconBg = '#fff1ec'; iconColor = '#f26b3a';
+      iconHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`;
+      bodyHTML = `
+        <p style="margin-bottom:16px;">Coordinate layout approvals and structural reviews with the design team.</p>
+        <div style="background:#f9fafb; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f3f4f6; padding-bottom:8px;">
+            <div>
+              <div style="font-weight:600; color:#111827; font-size:14px;">Mumbai Site Progress Review</div>
+              <div style="color:#6b7280; font-size:12px;">June 3, 2026 at 10:00 AM</div>
+            </div>
+            <span style="background:#def7ec; color:#03543f; font-size:11px; font-weight:600; padding:4px 8px; border-radius:6px; text-transform:uppercase;">Confirmed</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f3f4f6; padding-bottom:8px;">
+            <div>
+              <div style="font-weight:600; color:#111827; font-size:14px;">Bangalore Concept Review</div>
+              <div style="color:#6b7280; font-size:12px;">June 5, 2026 at 2:30 PM</div>
+            </div>
+            <span style="background:#def7ec; color:#03543f; font-size:11px; font-weight:600; padding:4px 8px; border-radius:6px; text-transform:uppercase;">Confirmed</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:600; color:#111827; font-size:14px;">Material Curation Workshop</div>
+              <div style="color:#6b7280; font-size:12px;">June 8, 2026 at 11:00 AM</div>
+            </div>
+            <span style="background:#fef3c7; color:#92400e; font-size:11px; font-weight:600; padding:4px 8px; border-radius:6px; text-transform:uppercase;">Pending</span>
+          </div>
+        </div>
+      `;
+      primaryLabel = 'Schedule Consultation';
+      primaryAction = () => {
+        showToast('Consultation request sent successfully!');
+        closeModal();
+      };
+      break;
+      
+    case 'blueprints':
+      title = 'Design Blueprints';
+      iconBg = '#f0f4ff'; iconColor = '#4f46e5';
+      iconHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>`;
+      bodyHTML = `
+        <p style="margin-bottom:16px;">View, print, or download latest construction blueprint and floor plan sets.</p>
+        <div style="background:#f9fafb; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f3f4f6; padding-bottom:8px;">
+            <div>
+              <div style="font-weight:600; color:#111827; font-size:14px;">Mumbai Residential — Schematic Set</div>
+              <div style="color:#6b7280; font-size:12px;">v2.1 · Updated May 28, 2026</div>
+            </div>
+            <a href="javascript:void(0)" onclick="showToast('Downloading Mumbai Schematic Set...')" style="color:#f26b3a; font-weight:600; font-size:13px; text-decoration:none;">Download</a>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f3f4f6; padding-bottom:8px;">
+            <div>
+              <div style="font-weight:600; color:#111827; font-size:14px;">Bangalore Commercial — HVAC Layout</div>
+              <div style="color:#6b7280; font-size:12px;">v1.4 · Updated May 24, 2026</div>
+            </div>
+            <a href="javascript:void(0)" onclick="showToast('Downloading Bangalore HVAC layout...')" style="color:#f26b3a; font-weight:600; font-size:13px; text-decoration:none;">Download</a>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:600; color:#111827; font-size:14px;">Delhi Villa — Master Landscape Plan</div>
+              <div style="color:#6b7280; font-size:12px;">v1.0 · Updated May 18, 2026</div>
+            </div>
+            <a href="javascript:void(0)" onclick="showToast('Downloading Delhi Landscape Plan...')" style="color:#f26b3a; font-weight:600; font-size:13px; text-decoration:none;">Download</a>
+          </div>
+        </div>
+      `;
+      primaryLabel = 'Download All (ZIP)';
+      primaryAction = () => {
+        showToast('Preparing ZIP package of all blueprints...');
+        setTimeout(() => showToast('Download initiated!'), 1500);
+        closeModal();
+      };
+      break;
+      
+    case 'site_progress':
+      title = 'Site Progress & Audits';
+      iconBg = '#fff8e1'; iconColor = '#d97706';
+      iconHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`;
+      bodyHTML = `
+        <p style="margin-bottom:16px;">Real-time construction milestones and physical progress inspections.</p>
+        <div style="background:#f9fafb; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:16px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-weight:600; color:#111827; font-size:14px;">Mumbai Tower (Framing Stage)</span>
+              <span style="font-size:12px; font-weight:600; color:#4b5563;">85% Done</span>
+            </div>
+            <div style="height:6px; background:#e5e7eb; border-radius:3px; overflow:hidden;">
+              <div style="width:85%; height:100%; background:#f26b3a; border-radius:3px;"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-weight:600; color:#111827; font-size:14px;">Bangalore Complex (Foundations)</span>
+              <span style="font-size:12px; font-weight:600; color:#4b5563;">100% Done</span>
+            </div>
+            <div style="height:6px; background:#e5e7eb; border-radius:3px; overflow:hidden;">
+              <div style="width:100%; height:100%; background:#10b981; border-radius:3px;"></div>
+            </div>
+          </div>
+        </div>
+      `;
+      primaryLabel = 'Request Inspection Report';
+      primaryAction = () => {
+        showToast('Request for Site Progress Report logged.');
+        closeModal();
+      };
+      break;
+      
+    case 'messages':
+      title = 'Firm Correspondence';
+      iconBg = '#f0fdf4'; iconColor = '#16a34a';
+      iconHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`;
+      bodyHTML = `
+        <p style="margin-bottom:16px;">Direct chat line to your design and structural specialists.</p>
+        <div style="background:#f9fafb; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px; max-height:220px; overflow-y:auto; margin-bottom:12px;">
+          <div style="background:#ffffff; border:1px solid #e5e7eb; border-radius:10px; padding:10px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="font-weight:600; font-size:12px; color:#111827;">Elena Morais (Principal Architect)</span>
+              <span style="font-size:10px; color:#9ca3af;">2 min ago</span>
+            </div>
+            <div style="font-size:13px; color:#4b5563;">"Hi! I've updated the penthouse interior sketches based on your feedback. Please check them out."</div>
+          </div>
+          <div style="background:#ffffff; border:1px solid #e5e7eb; border-radius:10px; padding:10px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+              <span style="font-weight:600; font-size:12px; color:#111827;">James Okafor (Interior Director)</span>
+              <span style="font-size:10px; color:#9ca3af;">2 hours ago</span>
+            </div>
+            <div style="font-size:13px; color:#4b5563;">"The timber floor finish alternatives are ready in the studio. You are welcome to inspect anytime."</div>
+          </div>
+        </div>
+        <textarea id="replyText" placeholder="Write a reply..." style="width:100%; border:1px solid #e5e7eb; border-radius:10px; padding:12px; font-family:inherit; font-size:13px; outline:none; resize:none; transition:all 0.3s;" onfocus="this.style.borderColor='#f26b3a';" rows="2"></textarea>
+      `;
+      primaryLabel = 'Send Message';
+      primaryAction = () => { window.location.href = '404.html'; };
+      break;
+      
+    case 'profile':
+      title = 'Architect Profile';
+      iconBg = '#f0f4ff'; iconColor = '#4f46e5';
+      iconHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+      bodyHTML = `
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px;">
+          <div style="width:72px; height:72px; border-radius:50%; background:#f5e9df; border:2px solid #f26b3a; overflow:hidden;">
+            <img src="images/stacklylogo.webp" alt="Profile" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+          <div>
+            <h4 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:24px; font-weight:600; color:#111827; margin:0;" id="modalProfileName">Jane Smith</h4>
+            <p style="color:#6b7280; font-size:13px;" id="modalProfileTitle">Lead Architect & Studio Director</p>
+          </div>
+        </div>
+        <div style="background:#f9fafb; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:14px;"><span style="color:#6b7280;">Professional Email:</span><strong style="color:#111827;" id="modalProfileEmail">jane@stackly.com</strong></div>
+          <div style="display:flex; justify-content:space-between; font-size:14px;"><span style="color:#6b7280;">License Board:</span><strong style="color:#111827;">ARC-2024-8891 (NY State)</strong></div>
+          <div style="display:flex; justify-content:space-between; font-size:14px;"><span style="color:#6b7280;">Assigned Projects:</span><strong style="color:#111827;">Mumbai Tower, Bangalore Complex</strong></div>
+        </div>
+      `;
+      primaryLabel = 'Edit Profile';
+      primaryAction = () => {
+        showToast('Profile editing enabled.');
+        closeModal();
+      };
+      break;
+      
+    case 'settings':
+      title = 'Studio & Firm Settings';
+      iconBg = '#e2e8f0'; iconColor = '#475569';
+      iconHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83 2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>`;
+      bodyHTML = `
+        <p style="margin-bottom:16px;">Configure your architectural drafts workspace and collaboration settings.</p>
+        <div style="background:#f9fafb; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:600; font-size:14px; color:#111827;">Default Architectural Units</span>
+            <select style="border:1px solid #e5e7eb; border-radius:6px; padding:6px; font-family:inherit; font-size:13px;"><option>Metric (m, mm)</option><option>Imperial (ft, in)</option></select>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:600; font-size:14px; color:#111827;">GSAP Animation Transitions</span>
+            <span style="color:#6b7280; font-size:13px;">Ultra Smooth</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:600; font-size:14px; color:#111827;">Auto-backup CAD Files</span>
+            <input type="checkbox" checked style="accent-color:#f26b3a;">
+          </div>
+        </div>
+      `;
+      primaryLabel = 'Save Studio Preferences';
+      primaryAction = () => {
+        showToast('Settings saved successfully!');
+        closeModal();
+      };
+      break;
+      
+    case 'billing':
+      title = 'Invoices & Project Estimations';
+      iconBg = '#f0fdf4'; iconColor = '#16a34a';
+      iconHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>`;
+      bodyHTML = `
+        <p style="margin-bottom:16px;">Review client payments, draft construction estimates, and vendor procurement status.</p>
+        <div style="background:#f9fafb; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f3f4f6; padding-bottom:8px;">
+            <div>
+              <div style="font-weight:600; color:#111827; font-size:14px;">Mumbai Structural Stage 2</div>
+              <div style="color:#6b7280; font-size:12px;">Inv #INV-00912 · Paid Mar 10</div>
+            </div>
+            <strong style="color:#111827; font-size:14px;">$145,000</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f3f4f6; padding-bottom:8px;">
+            <div>
+              <div style="font-weight:600; color:#111827; font-size:14px;">Bangalore Steel Retainer</div>
+              <div style="color:#6b7280; font-size:12px;">Inv #INV-00940 · Paid May 04</div>
+            </div>
+            <strong style="color:#111827; font-size:14px;">$85,000</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:600; color:#111827; font-size:14px;">Interior Fitout Deposit</div>
+              <div style="color:#6b7280; font-size:12px;">Inv #INV-00998 · Due June 15</div>
+            </div>
+            <strong style="color:#f26b3a; font-size:14px;">$48,000</strong>
+          </div>
+        </div>
+      `;
+      primaryLabel = 'Generate New Invoice';
+      primaryAction = () => {
+        showToast('Invoice generator loaded.');
+        closeModal();
+      };
+      break;
+      
+    case 'site_inspection':
+      title = 'Schedule Site Inspection';
+      iconBg = '#fff1ec'; iconColor = '#f26b3a';
+      iconHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`;
+      bodyHTML = `
+        <p style="margin-bottom:16px;">Request building safety inspection, concrete testing, or framing audit.</p>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:#6b7280; display:block; margin-bottom:4px;">Select Project</label>
+            <select style="width:100%; border:1px solid #e5e7eb; border-radius:10px; padding:10px; font-family:inherit; font-size:14px; outline:none; background:white;">
+              <option>Residential Tower - Mumbai</option>
+              <option>Commercial Complex - Bangalore</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:#6b7280; display:block; margin-bottom:4px;">Inspection Date</label>
+            <input type="date" style="width:100%; border:1px solid #e5e7eb; border-radius:10px; padding:10px; font-family:inherit; font-size:14px; outline:none;" value="2026-06-15">
+          </div>
+        </div>
+      `;
+      primaryLabel = 'Book Inspection';
+      primaryAction = () => {
+        showToast('Site inspection successfully booked for June 15, 2026!');
+        closeModal();
+      };
+      break;
+      
+    case 'client_review':
+      title = 'Client Design Review';
+      iconBg = '#f0f4ff'; iconColor = '#4f46e5';
+      iconHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`;
+      bodyHTML = `
+        <p style="margin-bottom:16px;">Present your architectural schemas, 3D renders, and layouts for clients to review and sign off.</p>
+        <div style="background:#f9fafb; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:600; color:#111827; font-size:14px;">Mumbai Penthouse Layout</div>
+              <div style="color:#6b7280; font-size:12px;">Submitted yesterday by Elena</div>
+            </div>
+            <span style="background:#fef3c7; color:#92400e; font-size:11px; font-weight:600; padding:4px 8px; border-radius:6px; text-transform:uppercase;">Awaiting Review</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:600; color:#111827; font-size:14px;">Bangalore Steel Reinforcement Plan</div>
+              <div style="color:#6b7280; font-size:12px;">Approved on May 24, 2026</div>
+            </div>
+            <span style="background:#def7ec; color:#03543f; font-size:11px; font-weight:600; padding:4px 8px; border-radius:6px; text-transform:uppercase;">Approved</span>
+          </div>
+        </div>
+      `;
+      primaryLabel = 'Invite Client to Review';
+      primaryAction = () => {
+        showToast('Review invite link copied to clipboard!');
+        closeModal();
+      };
+      break;
+      
+    case 'submit_design':
+      title = 'Submit Architectural Design';
+      iconBg = '#fff8e1'; iconColor = '#d97706';
+      iconHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>`;
+      bodyHTML = `
+        <p style="margin-bottom:16px;">Upload blueprint floor plans, 3D renders, or material tables directly to the active project folder.</p>
+        <div style="border:2px dashed #d1d5db; border-radius:12px; padding:32px 16px; text-align:center; cursor:pointer; background:#fafafa; transition:all 0.3s;" onmouseenter="this.style.borderColor='#f26b3a'; this.style.background='#fffbf9';" onmouseleave="this.style.borderColor='#d1d5db'; this.style.background='#fafafa';" onclick="showToast('Browsing file system...')">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#f26b3a; margin-bottom:12px;"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+          <div style="font-weight:600; color:#111827; font-size:14px;">Select AutoCAD, Revit or PDF file</div>
+          <div style="font-size:12px; color:#9ca3af; margin-top:4px;">Drag and drop or click here (Max 100MB)</div>
+        </div>
+      `;
+      primaryLabel = 'Upload & Submit';
+      primaryAction = () => {
+        showToast('Simulating secure file upload...');
+        setTimeout(() => showToast('Design file uploaded and submitted successfully!'), 1500);
+        closeModal();
+      };
+      break;
+      
+    case 'material_orders':
+      title = 'Material Orders & Estimates';
+      iconBg = '#f0fdf4'; iconColor = '#16a34a';
+      iconHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>`;
+      bodyHTML = `
+        <p style="margin-bottom:16px;">Acquire and track top-tier luxury furnishings and premium building materials.</p>
+        <div style="background:#f9fafb; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f3f4f6; padding-bottom:8px;">
+            <div>
+              <div style="font-weight:600; color:#111827; font-size:14px;">Travertine Limestone Tiles (Italy)</div>
+              <div style="color:#6b7280; font-size:12px;">Order #SO-8821 · Pre-transit</div>
+            </div>
+            <strong style="color:#111827; font-size:14px;">$18,400</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:600; color:#111827; font-size:14px;">Insulated Triple-Pane Facade Glass</div>
+              <div style="color:#6b7280; font-size:12px;">Order #SO-8804 · Delivered</div>
+            </div>
+            <strong style="color:#10b981; font-size:14px;">$42,500</strong>
+          </div>
+        </div>
+      `;
+      primaryLabel = 'Place Procurement Order';
+      primaryAction = () => {
+        showToast('Material order form opened.');
+        closeModal();
+      };
+      break;
+      
+    case 'view_all':
+      title = 'Active Architecture Portfolio';
+      iconBg = '#f0f4ff'; iconColor = '#4f46e5';
+      iconHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`;
+      bodyHTML = `
+        <p style="margin-bottom:16px;">Overview of all construction, renovation, and conceptual works currently managed.</p>
+        <div style="background:#f9fafb; border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f3f4f6; padding-bottom:8px; cursor:pointer;" onclick="closeModal(); openInteractiveModal('project_mumbai');">
+            <div style="font-weight:600; color:#111827; font-size:14px;">Residential Tower - Mumbai</div>
+            <span style="color:#f26b3a; font-weight:600; font-size:12px;">Inspect →</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #f3f4f6; padding-bottom:8px; cursor:pointer;" onclick="closeModal(); openInteractiveModal('project_bangalore');">
+            <div style="font-weight:600; color:#111827; font-size:14px;">Commercial Complex - Bangalore</div>
+            <span style="color:#f26b3a; font-weight:600; font-size:12px;">Inspect →</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-weight:600; color:#111827; font-size:14px;">Luxury Villa - New Delhi</div>
+            <span style="color:#9ca3af; font-size:12px;">Planning phase</span>
+          </div>
+        </div>
+      `;
+      primaryLabel = 'Initiate New Project';
+      primaryAction = () => {
+        showToast('Opening project creation wizard...');
+        closeModal();
+      };
+      break;
+      
+    case 'project_mumbai':
+      title = 'Residential Tower - Mumbai';
+      iconBg = '#fff1ec'; iconColor = '#f26b3a';
+      iconHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="22" x2="9" y2="16"/><line x1="15" y1="22" x2="15" y2="16"/><path d="M9 16h6M8 6h2M8 10h2M14 6h2M14 10h2"/></svg>`;
+      bodyHTML = `
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div>
+            <div style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:#6b7280; margin-bottom:4px;">Project Phase & Schedule</div>
+            <strong style="font-size:16px; color:#111827;">Stage 4: Structural Framing (50% complete)</strong>
+            <p style="color:#6b7280; font-size:13px; margin-top:4px;">A 40-story sustainable high-rise in Worli, Mumbai, utilizing advanced carbon-neutral concrete mixes and integrated vertical garden balconies.</p>
+          </div>
+          <div style="background:#f9fafb; border-radius:12px; padding:16px; display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div><span style="color:#6b7280; font-size:12px; display:block;">Client:</span><strong style="font-size:14px; color:#111827;">Mumbai Real Estate Co.</strong></div>
+            <div><span style="color:#6b7280; font-size:12px; display:block;">Lead Architect:</span><strong style="font-size:14px; color:#111827;">Elena Morais</strong></div>
+            <div><span style="color:#6b7280; font-size:12px; display:block;">Target Completion:</span><strong style="font-size:14px; color:#111827;">Dec 2027</strong></div>
+            <div><span style="color:#6b7280; font-size:12px; display:block;">Budget:</span><strong style="font-size:14px; color:#111827;">$48.5M</strong></div>
+          </div>
+        </div>
+      `;
+      primaryLabel = 'Download Schematic Plan (PDF)';
+      primaryAction = () => {
+        showToast('Downloading Mumbai Tower schematic drawings...');
+        closeModal();
+      };
+      break;
+      
+    case 'project_bangalore':
+      title = 'Commercial Complex - Bangalore';
+      iconBg = '#f0f4ff'; iconColor = '#4f46e5';
+      iconHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:28px;height:28px;"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="22" x2="9" y2="16"/><line x1="15" y1="22" x2="15" y2="16"/><path d="M9 16h6M8 6h2M8 10h2M14 6h2M14 10h2"/></svg>`;
+      bodyHTML = `
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div>
+            <div style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:#6b7280; margin-bottom:4px;">Project Phase & Schedule</div>
+            <strong style="font-size:16px; color:#111827;">Stage 2: Excavation & Foundations (15% complete)</strong>
+            <p style="color:#6b7280; font-size:13px; margin-top:4px;">A futuristic LEED Platinum office workspace in tech hub Bangalore, with biophilic microclimatic courtyards and modular steel layout options.</p>
+          </div>
+          <div style="background:#f9fafb; border-radius:12px; padding:16px; display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div><span style="color:#6b7280; font-size:12px; display:block;">Client:</span><strong style="font-size:14px; color:#111827;">TechSpaces Ltd.</strong></div>
+            <div><span style="color:#6b7280; font-size:12px; display:block;">Lead Architect:</span><strong style="font-size:14px; color:#111827;">Yuki Tanaka</strong></div>
+            <div><span style="color:#6b7280; font-size:12px; display:block;">Target Completion:</span><strong style="font-size:14px; color:#111827;">June 2028</strong></div>
+            <div><span style="color:#6b7280; font-size:12px; display:block;">Budget:</span><strong style="font-size:14px; color:#111827;">$32.0M</strong></div>
+          </div>
+        </div>
+      `;
+      primaryLabel = 'Download Site Masterplan (PDF)';
+      primaryAction = () => {
+        showToast('Downloading Bangalore Commercial masterplan layout...');
+        closeModal();
+      };
+      break;
+  }
+  
+  modalIconContainer.style.background = iconBg;
+  modalIconContainer.style.color = iconColor;
+  modalIconContainer.innerHTML = iconHTML;
+  modalTitle.textContent = title;
+  modalBody.innerHTML = bodyHTML;
+  newPrimaryBtn.textContent = primaryLabel;
+  newPrimaryBtn.onclick = primaryAction;
+  
+  // Custom update inside profile modal to dynamically show current role names
+  const modalProfileName = document.getElementById('modalProfileName');
+  const modalProfileTitle = document.getElementById('modalProfileTitle');
+  const modalProfileEmail = document.getElementById('modalProfileEmail');
+  if (modalProfileName && modalProfileTitle && modalProfileEmail) {
+    modalProfileName.textContent = data.name;
+    modalProfileTitle.textContent = role === 'architect' ? 'Principal Architect & AIA Member' : 'Primary Client Partner';
+    modalProfileEmail.textContent = data.email;
+  }
+  
+  // Open Animation
+  modal.style.display = 'flex';
+  setTimeout(() => {
+    modal.style.opacity = '1';
+    modalContent.style.transform = 'scale(1)';
+  }, 10);
+}
+
+function closeModal() {
+  const modal = document.getElementById('interactiveModal');
+  const modalContent = document.getElementById('modalContent');
+  if (!modal || !modalContent) return;
+  
+  modal.style.opacity = '0';
+  modalContent.style.transform = 'scale(0.8)';
+  setTimeout(() => {
+    modal.style.display = 'none';
+  }, 400);
+}
+
+// Reusable Toast Notification system
+function showToast(message) {
+  let container = document.getElementById('toastContainer');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.style.cssText = 'position:fixed; bottom:30px; right:30px; z-index:9999; display:flex; flex-direction:column; gap:10px;';
+    document.body.appendChild(container);
+  }
+  
+  const toast = document.createElement('div');
+  toast.style.cssText = 'background:#111827; color:#ffffff; font-family:"Barlow", sans-serif; font-size:14px; font-weight:500; padding:16px 24px; border-radius:12px; box-shadow:0 15px 40px rgba(0,0,0,0.15); border-left:4px solid #f26b3a; display:flex; align-items:center; gap:10px; opacity:0; transform:translateY(20px); transition:all 0.4s cubic-bezier(0.16, 1, 0.3, 1);';
+  toast.innerHTML = `<span style="color:#f26b3a;">✓</span> <span>${message}</span>`;
+  
+  container.appendChild(toast);
+  
+  // Slide in
+  setTimeout(() => {
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateY(0)';
+  }, 10);
+  
+  // Slide out and destroy
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(-20px)';
+    setTimeout(() => toast.remove(), 400);
+  }, 3500);
+}
+</script>
+
+<!-- Premium Glassmorphic Interactive Modal Markup -->
+<div id="interactiveModal" style="display:none; position:fixed; inset:0; background:rgba(12,12,18,0.6); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:1000; align-items:center; justify-content:center; opacity:0; transition:opacity 0.4s ease;">
+  <div id="modalContent" style="background:#ffffff; border:1px solid rgba(242,107,58,0.18); border-radius:24px; box-shadow:0 30px 70px rgba(0,0,0,0.15); width:90%; max-width:600px; padding:36px; position:relative; transform:scale(0.8); transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);">
+    <!-- Close Button -->
+    <button onclick="closeModal()" style="position:absolute; top:20px; right:20px; background:none; border:none; font-size:24px; color:#9ca3af; cursor:pointer; width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:background 0.3s, color 0.3s;" onmouseenter="this.style.background='#f3f4f6'; this.style.color='#111827';" onmouseleave="this.style.background='none'; this.style.color='#9ca3af';">×</button>
+    
+    <!-- Modal Icon / Header -->
+    <div id="modalIconContainer" style="width:64px; height:64px; border-radius:20px; display:flex; align-items:center; justify-content:center; margin-bottom:24px;">
+      <!-- SVG goes here -->
+    </div>
+    
+    <!-- Modal Title -->
+    <h3 id="modalTitle" style="font-family:'Cormorant Garamond',Georgia,serif; font-size:28px; font-weight:500; color:#111827; margin-bottom:12px;">Modal Title</h3>
+    
+    <!-- Modal Body -->
+    <div id="modalBody" style="font-family:'Barlow',sans-serif; font-size:15px; color:#4b5563; line-height:1.6; margin-bottom:28px;">
+      Modal body text goes here...
+    </div>
+    
+    <!-- Modal Actions -->
+    <div id="modalActions" style="display:flex; justify-content:flex-end; gap:12px;">
+      <button onclick="closeModal()" style="padding:12px 24px; border-radius:12px; border:1px solid #e5e7eb; background:#ffffff; font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#4b5563; cursor:pointer; transition:all 0.3s;" onmouseenter="this.style.background='#f9fafb';" onmouseleave="this.style.background='#ffffff';">Close</button>
+      <button id="modalPrimaryBtn" style="padding:12px 24px; border-radius:12px; border:none; background:#f26b3a; font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:#ffffff; cursor:pointer; transition:all 0.3s;" onmouseenter="this.style.background='#e05a29';" onmouseleave="this.style.background='#f26b3a';">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
+
+
+
+
+
+

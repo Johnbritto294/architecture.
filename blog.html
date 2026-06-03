@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Stackly Architecture Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+</head>
+<body>
+<div id="loader"><div class="loader-inner"><div class="loader-logo"><img src="images/stacklylogo.webp" alt="Stackly" width="60" height="60"></div><div class="loader-text">STACKLY</div><div class="loader-bar"><div class="loader-fill"></div></div><div class="loader-sub">Architecture & Interior Design</div></div></div>
+<div id="cursor"></div><div id="cursor-dot"></div>
+<canvas id="bg-canvas"></canvas>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <img src="images/stacklylogo.webp" alt="Stackly" class="nav-logo">
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <div class="nav-mobile-header">
+        <a href="index.html" class="nav-brand">
+          <img src="images/stacklylogo.webp" alt="Stackly" class="nav-mobile-logo">
+        </a>
+        <button class="nav-close" id="navClose" aria-label="Close menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="nav-mobile-buttons">
+        <a href="login.html" class="btn-nav-mobile btn-secondary">Login</a>
+        <a href="signup.html" class="btn-nav-mobile btn-primary-mobile">Get Started</a>
+      </div>
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="features.html" class="nav-link">Features</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="blog.html" class="nav-link active">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-end">
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-actions">
+         <a href="login.html" class="btn-nav">Sign In</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="contact-hero blog-hero">
+  <div class="contact-hero-bg" style="background-image: url('images/arch-modern-3.webp');"></div>
+  <div class="contact-hero-overlay"></div>
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">Latest Thoughts</span>
+      <h2 class="section-title">From The<br><em>Studio</em></h2>
+    </div>
+    <p class="contact-hero-lead reveal-up">Insights, research, and reflections from the frontier of architectural practice.</p>
+  </div>
+</section>
+
+<section id="blog" class="blog">
+<div class="container">
+<div class="blog-grid">
+  <div class="blog-card blog-featured reveal-up" style="--d:0s">
+    <div class="blog-img" style="background-image: url('images/blog1.webp');"><div class="blog-cat">Architecture</div></div>
+    <div class="blog-body">
+      <span class="blog-date">May 14, 2025</span>
+      <h3>The Return of Brutalism in Contemporary Design</h3>
+      <p>How raw concrete and bold geometries are reshaping the urban skyline in unexpected ways.</p>
+      <a href="404.html" class="blog-link">Read More &rarr;</a>
+    </div>
+  </div>
+  <div class="blog-card reveal-up" style="--d:0.15s">
+    <div class="blog-img" style="background-image: url('images/blog2.webp');"><div class="blog-cat">Interior</div></div>
+    <div class="blog-body">
+      <span class="blog-date">April 28, 2025</span>
+      <h3>Biophilic Design: Bringing Nature Into Built Environments</h3>
+      <p>Exploring the science and art of integrating living elements into interior spaces for wellbeing.</p>
+      <a href="404.html" class="blog-link">Read More &rarr;</a>
+    </div>
+  </div>
+  <div class="blog-card reveal-up" style="--d:0.3s">
+    <div class="blog-img" style="background-image: url('images/blog3.webp');"><div class="blog-cat">Sustainability</div></div>
+    <div class="blog-body">
+      <span class="blog-date">March 10, 2025</span>
+      <h3>Net-Zero Architecture: Building for a Sustainable Tomorrow</h3>
+      <p>How cutting-edge materials and passive strategies are redefining what it means to build green.</p>
+      <a href="404.html" class="blog-link">Read More &rarr;</a>
+    </div>
+  </div>
+  <div class="blog-card reveal-up" style="--d:0s">
+    <div class="blog-img" style="background-image: url('images/arch-modern-1.webp');"><div class="blog-cat">Urban Planning</div></div>
+    <div class="blog-body">
+      <span class="blog-date">February 18, 2025</span>
+      <h3>The Future of Walkable Cities</h3>
+      <p>Rethinking urban density through pedestrian-first design and mixed-use zoning.</p>
+      <a href="404.html" class="blog-link">Read More &rarr;</a>
+    </div>
+  </div>
+  <div class="blog-card reveal-up" style="--d:0.15s">
+    <div class="blog-img" style="background-image: url('images/arch-modern-2.webp');"><div class="blog-cat">Materials</div></div>
+    <div class="blog-body">
+      <span class="blog-date">January 22, 2025</span>
+      <h3>Cross-Laminated Timber: The New Concrete?</h3>
+      <p>Why mass timber is capturing the imagination of architects worldwide.</p>
+      <a href="404.html" class="blog-link">Read More &rarr;</a>
+    </div>
+  </div>
+  <div class="blog-card reveal-up" style="--d:0.3s">
+    <div class="blog-img" style="background-image: url('images/interior-luxury.webp');"><div class="blog-cat">Interior</div></div>
+    <div class="blog-body">
+      <span class="blog-date">December 5, 2024</span>
+      <h3>Minimalism Maximalism: The New Interior Language</h3>
+      <p>How designers are blending restraint with expressive materiality.</p>
+      <a href="404.html" class="blog-link">Read More &rarr;</a>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-brand footer-brand-logo">
+          <img src="images/stacklylogo.webp" alt="Stackly" class="nav-logo">
+        </a>
+        <p>Designing spaces that endure. Architecture & interior design rooted in craft, culture, and client vision.</p>
+        <div class="footer-socials">
+          <a href="404.html" class="fs" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="404.html" class="fs" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="404.html" class="fs" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" stroke="currentColor" stroke-width="1.5"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="404.html" class="fs" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+        
+      </div>
+      <div class="footer-nav">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="404.html">Residential Architecture</a></li>
+          <li><a href="404.html">Commercial Spaces</a></li>
+          <li><a href="404.html">Urban Development</a></li>
+          <li><a href="404.html">Interior Design</a></li>
+          <li><a href="404.html">3D Visualization</a></li>
+          <li><a href="404.html">Projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h5>Newsletter</h5>
+        <p>Sign up for exclusive offers, early access deals, and Stackly news.</p>
+        <form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="Your email" required id="newsletterEmail"><button type="submit">Subscribe</button></form>
+        <div class="footer-phone"><span class="footer-phone-label">Phone Support</span><span class="footer-phone-hours">24 Hours a Day</span><div class="footer-phone-number">+91 70107 92745</div></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Stackly Design Studio. All rights reserved.</span><div class="footer-legal"><a href="404.html">Privacy Policy</a><a href="404.html">Terms of Use</a></div></div>
+  </div>
+</footer>
+
+
+
+<script src="main.js"></script>
+</body>
+</html>
+
+

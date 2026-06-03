@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Stackly — Architecture & Interior Design Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+</head>
+<body>
+<div id="loader"><div class="loader-inner"><div class="loader-logo"><img src="images/stacklylogo.webp" alt="Stackly" width="60" height="60"></div><div class="loader-text">STACKLY</div><div class="loader-bar"><div class="loader-fill"></div></div><div class="loader-sub">Architecture & Interior Design</div></div></div>
+<div id="cursor"></div><div id="cursor-dot"></div>
+<canvas id="bg-canvas"></canvas>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <img src="images/stacklylogo.webp" alt="Stackly" class="nav-logo">
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <div class="nav-mobile-header">
+        <a href="index.html" class="nav-brand">
+          <img src="images/stacklylogo.webp" alt="Stackly" class="nav-mobile-logo">
+        </a>
+        <button class="nav-close" id="navClose" aria-label="Close menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="nav-mobile-buttons">
+        <a href="login.html" class="btn-nav-mobile btn-secondary">Login</a>
+        <a href="signup.html" class="btn-nav-mobile btn-primary-mobile">Get Started</a>
+      </div>
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="features.html" class="nav-link">Features</a></li>
+      <li><a href="services.html" class="nav-link">Services</a></li>
+      <li><a href="about.html" class="nav-link active">About</a></li>
+      <li><a href="blog.html" class="nav-link">Blog</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-end">
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-actions">
+         <a href="login.html" class="btn-nav">Sign In</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section id="about" class="about">
+  <div class="contact-hero blog-hero about-hero" style="min-height:50vh;">
+    <div class="contact-hero-bg" style="background-image: url('images/commercial-tower.webp');"></div>
+    <div class="contact-hero-overlay"></div>
+    <div class="container">
+      <div class="section-head reveal-up">
+        <span class="section-tag">About Stackly</span>
+        <h2 class="section-title">Design That<br><em>Speaks</em></h2>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+<div class="about-layout">
+<div class="about-visual reveal-left">
+<div class="about-img-main"><img src="images/about-bg.webp" alt="About Stackly" loading="lazy"></div>
+<div class="about-img-secondary"><img src="images/arch-modern-1.webp" alt="Modern Architecture" loading="lazy"></div>
+<div class="about-badge"><span class="badge-num">15</span><span class="badge-text">Years of<br>Excellence</span></div>
+</div>
+<div class="about-content reveal-right">
+<p class="about-lead">Founded in 2009, Stackly has grown from a small studio into a globally recognized name in architectural excellence.</p>
+<p class="about-body">We believe architecture is not merely about buildings — it is about the human experiences those buildings enable. Every project begins with deep listening, followed by rigorous analysis, and culminates in design solutions that exceed expectations.</p>
+<div class="about-values">
+<div class="value"><div class="value-dot"></div><span>Innovation First</span></div>
+<div class="value"><div class="value-dot"></div><span>Sustainable Design</span></div>
+<div class="value"><div class="value-dot"></div><span>Client Partnership</span></div>
+</div>
+<a href="404.html" class="btn-primary">Join Our Studio</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="philosophy">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">Our Philosophy</span>
+      <h2 class="section-title">Built On<br><em>Principles</em></h2>
+    </div>
+    <div class="philosophy-layout">
+      <div class="philosophy-text reveal-left">
+        <p>Great architecture emerges at the intersection of constraint and creativity. We embrace the permanence of materials, the poetry of structure, and the responsibility to future generations.</p>
+        <p>Every line we draw carries intention. Every material we select tells a story. From concept to completion, we craft spaces that resonate with clarity, purpose, and enduring beauty.</p>
+      </div>
+      <div class="philosophy-visual reveal-right">
+        <img src="images/arch-modern-2.webp" alt="Architecture Detail" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="milestones">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">Our Journey</span>
+      <h2 class="section-title">Key<br><em>Milestones</em></h2>
+    </div>
+    <div class="milestones-grid">
+      <div class="milestone-card reveal-up" style="--d:0s">
+        <div class="milestone-img" style="background-image: url('images/architectural-1.webp');"></div>
+        <div class="milestone-info">
+          <span class="milestone-year">2009</span>
+          <h3>Founded</h3>
+          <p>Established in New York with a vision to redefine modern residential design.</p>
+        </div>
+      </div>
+      <div class="milestone-card reveal-up" style="--d:0.15s">
+        <div class="milestone-img" style="background-image: url('images/architectural-2.webp');"></div>
+        <div class="milestone-info">
+          <span class="milestone-year">2014</span>
+          <h3>International Reach</h3>
+          <p>Expanded to London and Singapore, delivering award-winning commercial towers.</p>
+        </div>
+      </div>
+      <div class="milestone-card reveal-up" style="--d:0.3s">
+        <div class="milestone-img" style="background-image: url('images/architectural-3.webp');"></div>
+        <div class="milestone-info">
+          <span class="milestone-year">2023</span>
+          <h3>LEED Platinum</h3>
+          <p>Achieved platinum certification for the Net-Zero Pavilion and sustainable campus.</p>
+        </div>
+      </div>
+      <div class="milestone-card reveal-up" style="--d:0.45s">
+        <div class="milestone-img" style="background-image: url('images/architectural-4.webp');"></div>
+        <div class="milestone-info">
+          <span class="milestone-year">2025</span>
+          <h3>Design Excellence</h3>
+          <p>Named among the top 50 architecture studios globally by Design Journal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="approach">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">Our Approach</span>
+      <h2 class="section-title">Design<br><em>Process</em></h2>
+    </div>
+    <div class="approach-layout">
+      <div class="approach-img reveal-left" style="background-image: url('images/arch-modern-1.webp');">
+      </div>
+      <div class="approach-steps reveal-right">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>Research</h3>
+            <p>Study context, culture, climate, and client needs to ground every project.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>Conceptualize</h3>
+            <p>Translate insights into bold spatial concepts through sketches and massing studies.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>Refine</h3>
+            <p>Iterate through materiality, structure, and detail until design achieves clarity.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h3>Deliver</h3>
+            <p>Supervise construction to guarantee every intention is realized with precision.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-brand footer-brand-logo">
+          <img src="images/stacklylogo.webp" alt="Stackly" class="nav-logo">
+        </a>
+        <p>Designing spaces that endure. Architecture & interior design rooted in craft, culture, and client vision.</p>
+        <div class="footer-socials">
+          <a href="404.html" class="fs" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="404.html" class="fs" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="none"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="404.html" class="fs" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" stroke="currentColor" stroke-width="1.5"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="404.html" class="fs" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+        
+      </div>
+      <div class="footer-nav">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="404.html">Residential Architecture</a></li>
+          <li><a href="404.html">Commercial Spaces</a></li>
+          <li><a href="404.html">Urban Development</a></li>
+          <li><a href="404.html">Interior Design</a></li>
+          <li><a href="404.html">3D Visualization</a></li>
+          <li><a href="404.html">Projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h5>Newsletter</h5>
+        <p>Sign up for exclusive offers, early access deals, and Stackly news.</p>
+        <form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="Your email" required id="newsletterEmail"><button type="submit">Subscribe</button></form>
+        <div class="footer-phone"><span class="footer-phone-label">Phone Support</span><span class="footer-phone-hours">24 Hours a Day</span><div class="footer-phone-number">+91 70107 92745</div></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Stackly Design Studio. All rights reserved.</span><div class="footer-legal"><a href="404.html">Privacy Policy</a><a href="404.html">Terms of Use</a></div></div>
+  </div>
+</footer>
+
+
+
+<script src="main.js"></script>
+</body>
+</html>
+
+
